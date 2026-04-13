@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jecivando Barbosa — Dev & Nutricionista</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080c10;
+  --surface: #0d1219;
+  --card: #111820;
+  --border: #1e2a38;
+  --accent: #00d4ff;
+  --accent2: #0098cc;
+  --green: #00e5a0;
+  --orange: #ff7a3d;
+  --pink: #ff4d8f;
+  --yellow: #ffd166;
+  --text: #e8f0f8;
+  --muted: #5a7a94;
+  --muted2: #3a5570;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* GRID BG */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none; z-index: 0;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+/* ===== HERO ===== */
+.hero {
+  padding: 80px 20px 60px;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 20px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.2);
+  font-size: 12px; color: var(--accent);
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.hero-name span { color: var(--accent); }
+
+.hero-loc {
+  font-size: 13px; color: var(--muted);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 20px; font-weight: 500;
+}
+
+.hero-desc {
+  font-size: 17px; color: #8aacbf;
+  line-height: 1.7; max-width: 520px;
+  margin: 0 auto 32px;
+  font-weight: 300;
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; margin-bottom: 40px;
+}
+
+.tag {
+  padding: 5px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 500;
+  border: 1px solid; font-family: 'Syne', sans-serif;
+}
+
+.tag-blue { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.25); color: var(--accent); }
+.tag-green { background: rgba(0,229,160,0.08); border-color: rgba(0,229,160,0.25); color: var(--green); }
+.tag-orange { background: rgba(255,122,61,0.08); border-color: rgba(255,122,61,0.25); color: var(--orange); }
+.tag-pink { background: rgba(255,77,143,0.08); border-color: rgba(255,77,143,0.25); color: var(--pink); }
+.tag-yellow { background: rgba(255,209,102,0.08); border-color: rgba(255,209,102,0.25); color: var(--yellow); }
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 12px;
+  background: var(--accent); color: #080c10;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 14px; text-decoration: none;
+  transition: all 0.2s; letter-spacing: 0.5px;
+}
+.hero-cta:hover { background: #33ddff; transform: translateY(-2px); }
+
+/* ===== STATS ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 80px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+  text-align: center;
+}
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  line-height: 1; margin-bottom: 6px;
+}
+
+.stat-lbl { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.5px; }
+
+/* ===== SECTION ===== */
+.section { margin-bottom: 80px; }
+
+.section-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+
+/* ===== PROJETOS ===== */
+.projetos { display: flex; flex-direction: column; gap: 16px; }
+
+.projeto-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.projeto-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+
+.projeto-top {
+  display: flex; align-items: flex-start;
+  gap: 16px; padding: 24px;
+}
+
+.projeto-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+
+.projeto-info { flex: 1; }
+
+.projeto-nome {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--text); margin-bottom: 4px;
+}
+
+.projeto-desc {
+  font-size: 13px; color: #6a8fa8;
+  line-height: 1.5; margin-bottom: 10px;
+}
+
+.projeto-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.projeto-right {
+  display: flex; flex-direction: column;
+  align-items: flex-end; gap: 8px; flex-shrink: 0;
+}
+
+.status-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  font-family: 'Syne', sans-serif;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+.status-live { background: rgba(0,229,160,0.15); color: var(--green); border: 1px solid rgba(0,229,160,0.3); }
+.status-dev { background: rgba(255,209,102,0.15); color: var(--yellow); border: 1px solid rgba(255,209,102,0.3); }
+.status-concept { background: rgba(255,122,61,0.1); color: var(--orange); border: 1px solid rgba(255,122,61,0.25); }
+
+.projeto-links {
+  display: flex; gap: 8px;
+  padding: 0 24px 20px;
+}
+
+.proj-btn {
+  padding: 7px 16px; border-radius: 8px;
+  font-size: 12px; font-weight: 600;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer; transition: all 0.15s;
+  text-decoration: none; display: inline-flex;
+  align-items: center; gap: 6px;
+  letter-spacing: 0.3px;
+}
+
+.proj-btn-primary {
+  background: var(--accent); color: #080c10;
+  border: none;
+}
+.proj-btn-primary:hover { background: #33ddff; }
+
+.proj-btn-ghost {
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border);
+}
+.proj-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* DEMO AREA */
+.demo-area {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 20px 24px;
+  background: var(--surface);
+}
+
+.demo-area.open { display: block; }
+
+.demo-title {
+  font-size: 11px; font-weight: 700;
+  color: var(--muted); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 14px;
+  font-family: 'Syne', sans-serif;
+}
+
+.demo-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.demo-feat {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 12px; color: #7a9ab4;
+}
+
+.feat-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ===== SKILLS ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.skill-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+  text-align: center;
+}
+
+.skill-icon { font-size: 22px; margin-bottom: 6px; }
+.skill-nome { font-size: 12px; font-weight: 500; color: var(--text); }
+.skill-level { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ===== CONTATO ===== */
+.contato-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.contato-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+  display: flex; align-items: center; gap: 14px;
+  text-decoration: none; transition: all 0.15s;
+}
+
+.contato-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.contato-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+
+.contato-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+.contato-valor { font-size: 13px; color: var(--text); font-weight: 500; margin-top: 2px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center; padding: 40px 20px 60px;
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+
+.footer-nome {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--accent); margin-bottom: 6px;
+}
+
+.footer-desc { font-size: 12px; color: var(--muted); }
+
+
+/* SLIDESHOW */
+.slideshow { position: relative; background: var(--surface); border-top: 1px solid var(--border); padding: 16px; }
+.slides-wrap { overflow: hidden; border-radius: 10px; }
+.slides-track { display: flex; transition: transform 0.35s cubic-bezier(.4,0,.2,1); }
+.slide { min-width: 100%; }
+.slide svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+.slide-caption { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; font-weight: 500; letter-spacing: 0.5px; font-family: 'Syne', sans-serif; }
+.slide-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.slide-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.slide-btn:hover { border-color: var(--accent); color: var(--accent); }
+.slide-dots { display: flex; gap: 5px; align-items: center; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.2s; }
+.dot.active { background: var(--accent); width: 16px; border-radius: 4px; }
+.slide-counter { font-size: 10px; color: var(--muted); font-family: 'Syne', sans-serif; font-weight: 600; min-width: 30px; text-align: center; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero { animation: fadeUp 0.6s ease both; }
+.stats { animation: fadeUp 0.6s ease 0.1s both; }
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .hero-name { font-size: 38px; letter-spacing: -1px; }
+  .projeto-top { flex-wrap: wrap; }
+  .projeto-right { flex-direction: row; }
+}
+</style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com;">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero container">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Nutricionista · Desenvolvedor · Fotógrafo
+  </div>
+  <h1 class="hero-name">Jecivando<br><span>Barbosa</span></h1>
+  <p class="hero-loc">📍 Quixadá · Sertão Central · Ceará</p>
+  <p class="hero-desc">Nutricionista com visão de desenvolvedor. Uno a expertise em alimentação e nutrição com tecnologia para criar soluções reais para restaurantes, UANs e negócios locais do Sertão Central.</p>
+  <div class="hero-tags">
+    <span class="tag tag-green">Nutricionista CRN</span>
+    <span class="tag tag-blue">Automação para UANs</span>
+    <span class="tag tag-pink">IA & Chatbots</span>
+    <span class="tag tag-orange">Fotografia Esportiva</span>
+    <span class="tag tag-yellow">SaaS Local</span>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a href="#uan" class="hero-cta">Soluções para UANs →</a>
+    <a href="#projetos" class="hero-cta" style="background:transparent;color:var(--accent);border:1px solid rgba(0,212,255,0.3)">Ver todos os projetos</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="container">
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--green)">CRN</div>
+      <div class="stat-lbl">Nutricionista registrado</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--accent)">5+</div>
+      <div class="stat-lbl">Sistemas em produção</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--pink)">IA</div>
+      <div class="stat-lbl">Assistentes virtuais</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" style="color:var(--orange)">UAN</div>
+      <div class="stat-lbl">Automação alimentar</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEÇÃO UAN -->
+<div class="container section" id="uan">
+  <div class="section-header">
+    <span class="section-title">Da produção à mesa — do restaurante à casa do cliente</span>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- DESTAQUE PRINCIPAL -->
+  <div style="background:var(--card);border:1px solid rgba(0,229,160,0.25);border-radius:16px;padding:28px;margin-bottom:24px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <span style="font-size:32px">🥗</span>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--text)">O diferencial que ninguém mais tem</div>
+        <div style="font-size:12px;color:var(--green);margin-top:3px;font-weight:500;letter-spacing:1px;text-transform:uppercase">Nutricionista + Desenvolvedor + IA</div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:#6a8fa8;line-height:1.8;margin-bottom:16px">Crio sistemas completos de gestão e atendimento para serviços de alimentação — do planejamento da produção até a experiência do cliente final, seja ele sentado à mesa com automação de atendimento ou em casa pedindo pelo celular com auxílio de inteligência artificial.</p>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7">Nenhum sistema genérico fala a língua do nutricionista. Com formação técnica em nutrição e expertise em desenvolvimento, os sistemas que construo entendem ficha técnica, per capita, cardápio ciclo, controle de desperdício e rastreabilidade — não apenas cadastros e pedidos.</p>
+  </div>
+
+  <!-- FLUXO DA PRODUÇÃO À ENTREGA -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px">Fluxo completo automatizado</div>
+    <div style="display:flex;flex-wrap:wrap;gap:0;align-items:stretch">
+
+      <div style="flex:1;min-width:130px;padding:14px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-size:22px;margin-bottom:8px">📋</div>
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--green);margin-bottom:4px">Planejamento</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5">Cardápio semanal, ficha técnica, per capita e lista de compras automática</div>
+      </div>
+
+      <div style="flex:1;min-width:130px;padding:14px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-size:22px;margin-bottom:8px">🍳</div>
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px">Produção</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5">Controle de estoque, desperdício, temperatura e rastreabilidade em tempo real</div>
+      </div>
+
+      <div style="flex:1;min-width:130px;padding:14px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-size:22px;margin-bottom:8px">🪑</div>
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:4px">Na mesa</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5">QR code na mesa, cardápio digital, pedido pelo celular, chamada de garçom via IA</div>
+      </div>
+
+      <div style="flex:1;min-width:130px;padding:14px;text-align:center">
+        <div style="font-size:22px;margin-bottom:8px">🛵</div>
+        <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--orange);margin-bottom:4px">Em casa</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5">Assistente IA no WhatsApp ou site, pedido delivery, confirmação e rastreio automático</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DOIS MUNDOS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+
+    <!-- PRESENCIAL -->
+    <div style="background:var(--card);border:1px solid rgba(255,209,102,0.2);border-radius:14px;padding:20px;">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:4px">🪑 Atendimento presencial</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Restaurantes, UANs, refeitórios, RUs</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--yellow);font-size:10px">▸</span>Cardápio digital via QR code na mesa</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--yellow);font-size:10px">▸</span>Pedido sem garçom — direto pelo celular</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--yellow);font-size:10px">▸</span>Assistente IA tira dúvidas sobre o prato</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--yellow);font-size:10px">▸</span>Avaliação automática pós-refeição</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--yellow);font-size:10px">▸</span>Relatório de preferências e rejeições</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--yellow);font-size:10px">▸</span>Controle de comensais e per capita real</div>
+      </div>
+    </div>
+
+    <!-- DELIVERY / REMOTO -->
+    <div style="background:var(--card);border:1px solid rgba(255,122,61,0.2);border-radius:14px;padding:20px;">
+      <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--orange);margin-bottom:4px">🛵 Atendimento remoto</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Delivery, marmitas, refeições transportadas</div>
+      <div style="display:flex;flex-direction:column;gap:7px">
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--orange);font-size:10px">▸</span>Assistente IA atende 24h no WhatsApp</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--orange);font-size:10px">▸</span>Cardápio do dia enviado automaticamente</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--orange);font-size:10px">▸</span>Pedido, confirmação e pagamento pelo chat</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--orange);font-size:10px">▸</span>Aviso de saída e entrega automático</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--orange);font-size:10px">▸</span>Clube de fidelidade integrado</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px;color:#7a9ab4"><span style="color:var(--orange);font-size:10px">▸</span>Reativação de clientes inativos</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- GESTÃO NUTRICIONAL -->
+  <div style="background:var(--card);border:1px solid rgba(0,212,255,0.15);border-radius:14px;padding:20px;margin-bottom:20px;">
+    <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:12px">📊 Gestão nutricional & operacional</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Ficha técnica com custo</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Cardápio ciclo / semanal</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Lista de compras automática</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Controle de desperdício</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Relatório para PNAE / RU</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Rastreabilidade de lotes</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Controle de temperatura</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--accent)"></span>Per capita real vs planejado</div>
+    </div>
+  </div>
+
+  <!-- TREINAMENTO -->
+  <div style="background:var(--card);border:1px solid rgba(255,77,143,0.2);border-radius:14px;padding:20px;margin-bottom:20px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <span style="font-size:22px">🎓</span>
+      <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--pink)">Treinamento de equipe</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">O sistema sozinho não basta. Treinamento prático para garçons, atendentes, balconistas e equipe de produção em padarias, restaurantes, buffets, lanchonetes e afins. Foco em atendimento ao público, uso dos sistemas digitais e experiência do cliente.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px">
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Atendimento ao público</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Uso do cardápio digital</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Pedido via sistema / QR code</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Postura e comunicação</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Gestão de reclamações</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Boas práticas de higiene</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Experiência do cliente (CX)</div>
+      <div class="demo-feat"><span class="feat-dot" style="background:var(--pink)"></span>Padarias, buffets, restaurantes</div>
+    </div>
+  </div>
+
+  <div style="text-align:center">
+    <a href="https://wa.me/5585996702935?text=Olá Jecivando! Vi seu site e tenho interesse em automação para meu serviço de alimentação." target="_blank" rel="noopener noreferrer" class="hero-cta">💬 Quero automatizar meu serviço de alimentação →</a>
+  </div>
+</div>
+
+<!-- PROJETOS -->
+<div class="container section" id="projetos">
+  <div class="section-header">
+    <span class="section-title">Projetos</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projetos">
+
+    <!-- SPORTSHOT -->
+    <div class="projeto-card">
+      <div class="projeto-top">
+        <div class="projeto-icon" style="background:rgba(0,212,255,0.1)">📸</div>
+        <div class="projeto-info">
+          <div class="projeto-nome">SportShot</div>
+          <div class="projeto-desc">Plataforma SaaS de fotografia esportiva com reconhecimento facial, entrega automática por WhatsApp e pagamento integrado. Fotógrafo faz upload, atleta recebe as fotos automaticamente.</div>
+          <div class="projeto-tags">
+            <span class="tag tag-blue">React</span>
+            <span class="tag tag-green">Node.js</span>
+            <span class="tag tag-blue">AWS Rekognition</span>
+            <span class="tag tag-orange">Mercado Pago</span>
+          </div>
+        </div>
+        <div class="projeto-right">
+          <span class="status-badge status-live">● Live</span>
+        </div>
+      </div>
+      <div class="projeto-links">
+        <a href="https://sportshot.app.br" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn-primary">Acessar →</a>
+        <button class="proj-btn proj-btn-ghost" onclick="toggleSlide('sportshot')">Ver demo</button>
+      </div>
+      <div class="slideshow" id="slideshow-sportshot">
+  <div class="demo-title" style="margin-bottom:12px">Demonstração</div>
+  <div class="slides-wrap">
+    <div class="slides-track" id="track-sportshot">
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#111820" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#111820"/>
+<text x="16" y="23" font-family="sans-serif" font-size="13" font-weight="bold" fill="#00d4ff">SportShot</text>
+<text x="320" y="23" font-family="sans-serif" font-size="11" fill="#5a7a94">Entrar</text>
+<text x="200" y="70" font-family="sans-serif" font-size="14" font-weight="bold" fill="#e8f0f8" text-anchor="middle">Cadastre-se no evento</text>
+<text x="200" y="88" font-family="sans-serif" font-size="10" fill="#5a7a94" text-anchor="middle">Sua selfie vira sua identidade</text>
+<rect x="140" y="98" width="120" height="70" rx="8" fill="#1e2a38" stroke="#2e3d50" stroke-width="1"/>
+<circle cx="200" cy="125" r="18" fill="#1a3040"/>
+<text x="200" y="130" font-family="sans-serif" font-size="18" fill="#00d4ff" text-anchor="middle">📷</text>
+<text x="200" y="180" font-family="sans-serif" font-size="10" fill="#5a7a94" text-anchor="middle">Tirar selfie</text>
+<rect x="120" y="192" width="160" height="22" rx="6" fill="#00d4ff"/>
+<text x="200" y="207" font-family="sans-serif" font-size="11" font-weight="bold" fill="#080c10" text-anchor="middle">Cadastrar no evento</text>
+</svg>
+        <div class="slide-caption">Home — Cadastro do atleta</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#111820" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#111820"/>
+<text x="16" y="23" font-family="sans-serif" font-size="13" font-weight="bold" fill="#00d4ff">SportShot</text>
+<text x="200" y="60" font-family="sans-serif" font-size="13" font-weight="bold" fill="#e8f0f8" text-anchor="middle">Suas fotos — Corrida Quixadá</text>
+<text x="200" y="76" font-family="sans-serif" font-size="10" fill="#00e5a0" text-anchor="middle">✓ 8 fotos encontradas</text>
+<rect x="16" y="86" width="108" height="80" rx="6" fill="#1e2a38"/>
+<rect x="146" y="86" width="108" height="80" rx="6" fill="#1e2a38"/>
+<rect x="276" y="86" width="108" height="80" rx="6" fill="#1e2a38"/>
+<text x="70" y="130" font-family="sans-serif" font-size="22" fill="#5a7a94" text-anchor="middle">🏃</text>
+<text x="200" y="130" font-family="sans-serif" font-size="22" fill="#5a7a94" text-anchor="middle">🏃</text>
+<text x="330" y="130" font-family="sans-serif" font-size="22" fill="#5a7a94" text-anchor="middle">🏃</text>
+<rect x="16" y="178" width="108" height="30" rx="6" fill="#00d4ff"/>
+<rect x="146" y="178" width="108" height="30" rx="6" fill="#1e2a38" stroke="#2e3d50" stroke-width="1"/>
+<rect x="276" y="178" width="108" height="30" rx="6" fill="#1e2a38" stroke="#2e3d50" stroke-width="1"/>
+<text x="70" y="197" font-family="sans-serif" font-size="10" font-weight="bold" fill="#080c10" text-anchor="middle">Comprar R$25</text>
+<text x="200" y="197" font-family="sans-serif" font-size="10" fill="#5a7a94" text-anchor="middle">Comprar R$25</text>
+<text x="330" y="197" font-family="sans-serif" font-size="10" fill="#5a7a94" text-anchor="middle">Comprar R$25</text>
+</svg>
+        <div class="slide-caption">Galeria — Fotos do atleta</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#111820" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#111820"/>
+<text x="16" y="23" font-family="sans-serif" font-size="12" font-weight="bold" fill="#00d4ff">Painel Fotógrafo</text>
+<rect x="16" y="44" width="86" height="60" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="114" y="44" width="86" height="60" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="212" y="44" width="86" height="60" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="310" y="44" width="74" height="60" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<text x="59" y="68" font-family="sans-serif" font-size="16" font-weight="bold" fill="#00d4ff" text-anchor="middle">247</text>
+<text x="59" y="82" font-family="sans-serif" font-size="9" fill="#5a7a94" text-anchor="middle">Fotos</text>
+<text x="157" y="68" font-family="sans-serif" font-size="16" font-weight="bold" fill="#00e5a0" text-anchor="middle">38</text>
+<text x="157" y="82" font-family="sans-serif" font-size="9" fill="#5a7a94" text-anchor="middle">Vendas</text>
+<text x="255" y="68" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffd166" text-anchor="middle">R$950</text>
+<text x="255" y="82" font-family="sans-serif" font-size="9" fill="#5a7a94" text-anchor="middle">Receita</text>
+<text x="347" y="68" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ff7a3d" text-anchor="middle">85%</text>
+<text x="347" y="82" font-family="sans-serif" font-size="9" fill="#5a7a94" text-anchor="middle">Conversão</text>
+<rect x="16" y="116" width="368" height="90" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<text x="30" y="134" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f0f8">Uploads recentes</text>
+<rect x="30" y="142" width="340" height="16" rx="4" fill="#1e2a38"/>
+<rect x="30" y="162" width="300" height="16" rx="4" fill="#1e2a38"/>
+<rect x="30" y="182" width="260" height="16" rx="4" fill="#1e2a38"/>
+<rect x="30" y="142" width="180" height="16" rx="4" fill="#1a3040"/>
+<rect x="30" y="162" width="220" height="16" rx="4" fill="#1a3040"/>
+<rect x="30" y="182" width="160" height="16" rx="4" fill="#1a3040"/>
+</svg>
+        <div class="slide-caption">Painel do fotógrafo</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="80" y="10" width="240" height="200" rx="16" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="80" y="10" width="240" height="36" fill="#00d4ff" rx="16"/>
+<rect x="80" y="30" width="240" height="16" fill="#00d4ff"/>
+<text x="200" y="32" font-family="sans-serif" font-size="12" font-weight="bold" fill="#080c10" text-anchor="middle">SportShot</text>
+<rect x="96" y="58" width="160" height="44" rx="8" fill="#1e2a38"/>
+<text x="176" y="74" font-family="sans-serif" font-size="10" fill="#e8f0f8">🔥 Encontramos 8 fotos suas</text>
+<text x="176" y="88" font-family="sans-serif" font-size="10" fill="#e8f0f8">na Corrida Quixadá!</text>
+<text x="248" y="108" font-family="sans-serif" font-size="8" fill="#5a7a94">10:24</text>
+<rect x="96" y="114" width="140" height="24" rx="8" fill="#1e2a38"/>
+<text x="166" y="130" font-family="sans-serif" font-size="10" fill="#00d4ff">👉 Ver minhas fotos agora</text>
+<rect x="144" y="150" width="160" height="32" rx="8" fill="#00d4ff"/>
+<text x="224" y="162" font-family="sans-serif" font-size="9" fill="#080c10" text-anchor="middle">Quero ver minhas fotos!</text>
+<text x="224" y="174" font-family="sans-serif" font-size="8" fill="#0a6080" text-anchor="middle">✓✓ lido</text>
+<rect x="96" y="192" width="208" height="12" rx="6" fill="#1e2a38"/>
+<text x="200" y="201" font-family="sans-serif" font-size="9" fill="#5a7a94" text-anchor="middle">Digite uma mensagem...</text>
+</svg>
+        <div class="slide-caption">WhatsApp — Entrega automática</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-controls">
+    <button class="slide-btn" onclick="slideMove('sportshot',-1)">←</button>
+    <div class="slide-dots" id="dots-sportshot">
+      <div class="dot active" onclick="slideTo('sportshot',0)" style="background:' + accent + ';width:16px;border-radius:4px"></div>
+      <div class="dot" onclick="slideTo('sportshot',1)" style=""></div>
+      <div class="dot" onclick="slideTo('sportshot',2)" style=""></div>
+      <div class="dot" onclick="slideTo('sportshot',3)" style=""></div>
+    </div>
+    <span class="slide-counter" id="counter-sportshot">1/4</span>
+    <button class="slide-btn" onclick="slideMove('sportshot',1)">→</button>
+  </div>
+</div>
+</div>
+      </div>
+    </div>
+
+    <!-- SPORTSHOT BINGO -->
+    <div class="projeto-card">
+      <div class="projeto-top">
+        <div class="projeto-icon" style="background:rgba(255,209,102,0.1)">🎱</div>
+        <div class="projeto-info">
+          <div class="projeto-nome">SportShot Bingo</div>
+          <div class="projeto-desc">Sistema completo de bingo para eventos esportivos. Sorteio ao vivo, cartelas digitais para participantes, impressão térmica ESC/POS e pagamento via Mercado Pago.</div>
+          <div class="projeto-tags">
+            <span class="tag tag-yellow">Next.js 14</span>
+            <span class="tag tag-green">Supabase</span>
+            <span class="tag tag-orange">Mercado Pago</span>
+            <span class="tag tag-blue">PWA</span>
+          </div>
+        </div>
+        <div class="projeto-right">
+          <span class="status-badge status-live">● Live</span>
+        </div>
+      </div>
+      <div class="projeto-links">
+        <a href="https://bingo.sportshot.app.br" target="_blank" rel="noopener noreferrer" class="proj-btn proj-btn-primary">Acessar →</a>
+        <button class="proj-btn proj-btn-ghost" onclick="toggleSlide('bingo')">Ver demo</button>
+      </div>
+      <div class="slideshow" id="slideshow-bingo">
+  <div class="demo-title" style="margin-bottom:12px">Demonstração</div>
+  <div class="slides-wrap">
+    <div class="slides-track" id="track-bingo">
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#120800" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#120800"/>
+<text x="200" y="23" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffd166" text-anchor="middle">🎱 SportShot Bingo — Sorteio ao Vivo</text>
+<circle cx="200" cy="108" r="46" fill="#1e1400" stroke="#ffd166" stroke-width="3"/>
+<text x="200" y="102" font-family="sans-serif" font-size="11" fill="#ffd166" text-anchor="middle">NÚMERO</text>
+<text x="200" y="125" font-family="sans-serif" font-size="32" font-weight="bold" fill="#ffd166" text-anchor="middle">42</text>
+<rect x="16" y="162" width="56" height="46" rx="6" fill="#1e1400" stroke="#2e2000" stroke-width="1"/>
+<rect x="82" y="162" width="56" height="46" rx="6" fill="#1e1400" stroke="#2e2000" stroke-width="1"/>
+<rect x="148" y="162" width="56" height="46" rx="6" fill="#ffd166"/>
+<rect x="214" y="162" width="56" height="46" rx="6" fill="#1e1400" stroke="#2e2000" stroke-width="1"/>
+<rect x="280" y="162" width="56" height="46" rx="6" fill="#1e1400" stroke="#2e2000" stroke-width="1"/>
+<rect x="346" y="162" width="38" height="46" rx="6" fill="#1e1400" stroke="#2e2000" stroke-width="1"/>
+<text x="44" y="191" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5a7a94" text-anchor="middle">7</text>
+<text x="110" y="191" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5a7a94" text-anchor="middle">15</text>
+<text x="176" y="191" font-family="sans-serif" font-size="16" font-weight="bold" fill="#080c10" text-anchor="middle">42</text>
+<text x="242" y="191" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5a7a94" text-anchor="middle">31</text>
+<text x="308" y="191" font-family="sans-serif" font-size="16" font-weight="bold" fill="#5a7a94" text-anchor="middle">58</text>
+<text x="365" y="191" font-family="sans-serif" font-size="14" font-weight="bold" fill="#5a7a94" text-anchor="middle">...</text>
+</svg>
+        <div class="slide-caption">Painel de sorteio ao vivo</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="100" y="8" width="200" height="204" rx="14" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="100" y="8" width="200" height="32" fill="#ffd166" rx="14"/>
+<rect x="100" y="26" width="200" height="14" fill="#ffd166"/>
+<text x="200" y="28" font-family="sans-serif" font-size="11" font-weight="bold" fill="#080c10" text-anchor="middle">Minha Cartela #047</text>
+<rect x="112" y="48" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="150" y="48" width="32" height="28" rx="4" fill="#ffd166"/>
+<rect x="188" y="48" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="226" y="48" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="264" y="48" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="112" y="82" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="150" y="82" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="188" y="82" width="32" height="28" rx="4" fill="#ffd166"/>
+<rect x="226" y="82" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="264" y="82" width="32" height="28" rx="4" fill="#ffd166"/>
+<rect x="112" y="116" width="32" height="28" rx="4" fill="#ffd166"/>
+<rect x="150" y="116" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="188" y="116" width="32" height="28" rx="4" fill="#ffd166"/>
+<rect x="226" y="116" width="32" height="28" rx="4" fill="#1e2a38"/>
+<rect x="264" y="116" width="32" height="28" rx="4" fill="#1e2a38"/>
+<text x="128" y="67" font-family="sans-serif" font-size="11" fill="#5a7a94" text-anchor="middle">5</text>
+<text x="166" y="67" font-family="sans-serif" font-size="11" font-weight="bold" fill="#080c10" text-anchor="middle">42</text>
+<text x="204" y="67" font-family="sans-serif" font-size="11" fill="#5a7a94" text-anchor="middle">17</text>
+<text x="242" y="67" font-family="sans-serif" font-size="11" fill="#5a7a94" text-anchor="middle">31</text>
+<text x="280" y="67" font-family="sans-serif" font-size="11" fill="#5a7a94" text-anchor="middle">63</text>
+<rect x="120" y="158" width="160" height="28" rx="8" fill="#ffd166"/>
+<text x="200" y="176" font-family="sans-serif" font-size="11" font-weight="bold" fill="#080c10" text-anchor="middle">BINGO! 🎉</text>
+<text x="200" y="200" font-family="sans-serif" font-size="9" fill="#5a7a94" text-anchor="middle">3 números marcados</text>
+</svg>
+        <div class="slide-caption">Cartela do participante (PWA)</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d1219" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#120800" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#120800"/>
+<text x="16" y="23" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffd166">Admin — Eventos</text>
+<rect x="310" y="9" width="74" height="18" rx="6" fill="#ffd166"/>
+<text x="347" y="22" font-family="sans-serif" font-size="10" font-weight="bold" fill="#080c10" text-anchor="middle">+ Novo evento</text>
+<rect x="16" y="44" width="368" height="50" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="16" y="104" width="368" height="50" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="16" y="164" width="368" height="50" rx="8" fill="#111820" stroke="#1e2a38" stroke-width="1"/>
+<rect x="28" y="54" width="8" height="8" rx="4" fill="#00e5a0"/>
+<text x="44" y="63" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f0f8">Bingo Corrida Quixadá</text>
+<text x="44" y="78" font-family="sans-serif" font-size="10" fill="#5a7a94">120 cartelas · R$ 1.800 arrecadado</text>
+<rect x="28" y="114" width="8" height="8" rx="4" fill="#ffd166"/>
+<text x="44" y="123" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f0f8">Bingo Torneio de Futsal</text>
+<text x="44" y="138" font-family="sans-serif" font-size="10" fill="#5a7a94">80 cartelas · Aguardando sorteio</text>
+<rect x="28" y="174" width="8" height="8" rx="4" fill="#5a7a94"/>
+<text x="44" y="183" font-family="sans-serif" font-size="11" font-weight="bold" fill="#5a7a94">Bingo Copa Regional</text>
+<text x="44" y="198" font-family="sans-serif" font-size="10" fill="#3a5570">45 cartelas · Encerrado</text>
+</svg>
+        <div class="slide-caption">Painel admin — Eventos</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-controls">
+    <button class="slide-btn" onclick="slideMove('bingo',-1)">←</button>
+    <div class="slide-dots" id="dots-bingo">
+      <div class="dot active" onclick="slideTo('bingo',0)" style="background:' + accent + ';width:16px;border-radius:4px"></div>
+      <div class="dot" onclick="slideTo('bingo',1)" style=""></div>
+      <div class="dot" onclick="slideTo('bingo',2)" style=""></div>
+    </div>
+    <span class="slide-counter" id="counter-bingo">1/3</span>
+    <button class="slide-btn" onclick="slideMove('bingo',1)">→</button>
+  </div>
+</div>
+</div>
+      </div>
+    </div>
+
+    <!-- CLUBE MATULAS -->
+    <div class="projeto-card">
+      <div class="projeto-top">
+        <div class="projeto-icon" style="background:rgba(255,122,61,0.1)">🍕</div>
+        <div class="projeto-info">
+          <div class="projeto-nome">Clube Matulas</div>
+          <div class="projeto-desc">Sistema de fidelidade para a Matulas Pizza — pizzaria artesanal em Quixadá. Cardápio interativo com assistente virtual IA que atende, sugere e registra pedidos pelo chat.</div>
+          <div class="projeto-tags">
+            <span class="tag tag-orange">React</span>
+            <span class="tag tag-blue">Claude API</span>
+            <span class="tag tag-green">Supabase</span>
+            <span class="tag tag-pink">Z-API</span>
+          </div>
+        </div>
+        <div class="projeto-right">
+          <span class="status-badge status-dev">⚡ Em dev</span>
+        </div>
+      </div>
+      <div class="projeto-links">
+        <button class="proj-btn proj-btn-primary" onclick="toggleSlide('matulas')">Ver demo</button>
+        <button class="proj-btn proj-btn-ghost" onclick="toggleSlide('matulas')">Detalhes</button>
+      </div>
+      <div class="slideshow" id="slideshow-matulas">
+  <div class="demo-title" style="margin-bottom:12px">Demonstração</div>
+  <div class="slides-wrap">
+    <div class="slides-track" id="track-matulas">
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#1a0a00" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#120700" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#120700"/>
+<text x="200" y="23" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ff8c38" text-anchor="middle">🍕 Matulas Pizza</text>
+<rect x="16" y="44" width="60" height="20" rx="10" fill="#e85d04"/>
+<rect x="84" y="44" width="70" height="20" rx="10" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="162" y="44" width="70" height="20" rx="10" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="240" y="44" width="50" height="20" rx="10" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="46" y="58" font-family="sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">Salgadas</text>
+<text x="119" y="58" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">Lançamentos</text>
+<text x="197" y="58" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">Doces</text>
+<text x="265" y="58" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">Bebidas</text>
+<rect x="16" y="72" width="176" height="70" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="204" y="72" width="180" height="70" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="104" y="95" font-family="sans-serif" font-size="20" text-anchor="middle">🍕</text>
+<text x="104" y="114" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffe8cc" text-anchor="middle">Calabresa Seu Matias</text>
+<text x="104" y="128" font-family="sans-serif" font-size="10" fill="#ff8c38" text-anchor="middle">R$ 39,90</text>
+<text x="294" y="95" font-family="sans-serif" font-size="20" text-anchor="middle">🍕</text>
+<text x="294" y="114" font-family="sans-serif" font-size="10" font-weight="bold" fill="#ffe8cc" text-anchor="middle">Frango Chiquinha</text>
+<text x="294" y="128" font-family="sans-serif" font-size="10" fill="#ff8c38" text-anchor="middle">R$ 38,90</text>
+<rect x="16" y="150" width="368" height="30" rx="8" fill="#e85d04"/>
+<text x="140" y="169" font-family="sans-serif" font-size="11" font-weight="bold" fill="white">🛒 1 item · R$ 39,90</text>
+<text x="310" y="169" font-family="sans-serif" font-size="10" font-weight="bold" fill="white">Pedir →</text>
+<rect x="16" y="188" width="368" height="26" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="200" y="205" font-family="sans-serif" font-size="20" text-anchor="middle">🍕</text>
+</svg>
+        <div class="slide-caption">Cardápio mobile — pizzas</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#120700" rx="8"/>
+<rect x="0" y="0" width="400" height="40" fill="#e85d04" rx="8"/>
+<rect x="0" y="30" width="400" height="10" fill="#e85d04"/>
+<circle cx="28" cy="20" r="14" fill="white"/>
+<text x="28" y="25" font-family="sans-serif" font-size="14" text-anchor="middle">🍕</text>
+<text x="56" y="17" font-family="sans-serif" font-size="12" font-weight="bold" fill="white">Matu</text>
+<text x="56" y="30" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">● online agora</text>
+<rect x="12" y="50" width="220" height="40" rx="10" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="22" y="66" font-family="sans-serif" font-size="10" fill="#ffe8cc">Boa escolha! 😍 A Calabresa</text>
+<text x="22" y="80" font-family="sans-serif" font-size="10" fill="#ffe8cc">Seu Matias é incrível!</text>
+<rect x="12" y="98" width="200" height="30" rx="10" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="22" y="113" font-family="sans-serif" font-size="10" fill="#ffe8cc">Quer borda recheada?</text>
+<text x="22" y="123" font-family="sans-serif" font-size="9" fill="#ff8c38">Requeijão cremoso +R$16 😋</text>
+<rect x="168" y="140" width="220" height="28" rx="10" fill="#e85d04"/>
+<text x="278" y="158" font-family="sans-serif" font-size="10" fill="white" text-anchor="middle">Sim! Quero a borda 🤤</text>
+<rect x="12" y="176" width="120" height="22" rx="20" fill="#2e1200" stroke="#e85d04" stroke-width="1"/>
+<rect x="140" y="176" width="120" height="22" rx="20" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="72" y="191" font-family="sans-serif" font-size="9" fill="#ff8c38" text-anchor="middle">Sim, requeijão +R$16</text>
+<text x="200" y="191" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">Não, obrigado</text>
+<rect x="12" y="204" width="376" height="12" rx="6" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+</svg>
+        <div class="slide-caption">Matu — Assistente IA no chat</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#120700" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#0a0400" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#0a0400"/>
+<text x="16" y="23" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ff8c38">Clube Matulas — Pedidos</text>
+<rect x="320" y="8" width="64" height="20" rx="6" fill="#e85d04"/>
+<text x="352" y="22" font-family="sans-serif" font-size="9" font-weight="bold" fill="white" text-anchor="middle">+ Registrar</text>
+<rect x="16" y="44" width="86" height="50" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="114" y="44" width="86" height="50" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="212" y="44" width="86" height="50" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="310" y="44" width="74" height="50" rx="8" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<text x="59" y="65" font-family="sans-serif" font-size="18" font-weight="bold" fill="#ff8c38" text-anchor="middle">18</text>
+<text x="59" y="82" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">hoje</text>
+<text x="157" y="65" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffd166" text-anchor="middle">R$890</text>
+<text x="157" y="82" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">faturado</text>
+<text x="255" y="65" font-family="sans-serif" font-size="18" font-weight="bold" fill="#00e5a0" text-anchor="middle">284</text>
+<text x="255" y="82" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">no clube</text>
+<text x="347" y="65" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ff4d8f" text-anchor="middle">R$0</text>
+<text x="347" y="82" font-family="sans-serif" font-size="9" fill="#9a6040" text-anchor="middle">trotes</text>
+<rect x="16" y="104" width="368" height="30" rx="6" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="16" y="140" width="368" height="30" rx="6" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<rect x="16" y="176" width="368" height="30" rx="6" fill="#2e1200" stroke="#4a2000" stroke-width="1"/>
+<circle cx="32" cy="119" r="5" fill="#00e5a0"/>
+<text x="46" y="123" font-family="sans-serif" font-size="10" fill="#ffe8cc">Maria Aparecida · Calabresa G + Borda</text>
+<text x="320" y="123" font-family="sans-serif" font-size="10" fill="#ffd166">R$ 78,90</text>
+<circle cx="32" cy="155" r="5" fill="#ffd166"/>
+<text x="46" y="159" font-family="sans-serif" font-size="10" fill="#ffe8cc">João Silva · Combo Família</text>
+<text x="320" y="159" font-family="sans-serif" font-size="10" fill="#ffd166">R$129,90</text>
+<circle cx="32" cy="191" r="5" fill="#e85d04"/>
+<text x="46" y="195" font-family="sans-serif" font-size="10" fill="#ffe8cc">Ana Nascimento · Brownie G</text>
+<text x="320" y="195" font-family="sans-serif" font-size="10" fill="#ffd166">R$ 76,90</text>
+</svg>
+        <div class="slide-caption">Painel admin — Pedidos</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-controls">
+    <button class="slide-btn" onclick="slideMove('matulas',-1)">←</button>
+    <div class="slide-dots" id="dots-matulas">
+      <div class="dot active" onclick="slideTo('matulas',0)" style="background:' + accent + ';width:16px;border-radius:4px"></div>
+      <div class="dot" onclick="slideTo('matulas',1)" style=""></div>
+      <div class="dot" onclick="slideTo('matulas',2)" style=""></div>
+    </div>
+    <span class="slide-counter" id="counter-matulas">1/3</span>
+    <button class="slide-btn" onclick="slideMove('matulas',1)">→</button>
+  </div>
+</div>
+</div>
+      </div>
+    </div>
+
+    <!-- BARBEARIA -->
+    <div class="projeto-card">
+      <div class="projeto-top">
+        <div class="projeto-icon" style="background:rgba(0,229,160,0.1)">✂️</div>
+        <div class="projeto-info">
+          <div class="projeto-nome">Sistema de Barbearia</div>
+          <div class="projeto-desc">Agendamento inteligente com assistente virtual "Fio". Controle de agenda por barbeiro, bloqueios, lembretes automáticos, avaliação pós-atendimento e reativação de inativos.</div>
+          <div class="projeto-tags">
+            <span class="tag tag-green">React</span>
+            <span class="tag tag-blue">Claude API</span>
+            <span class="tag tag-green">Supabase</span>
+            <span class="tag tag-pink">Z-API</span>
+          </div>
+        </div>
+        <div class="projeto-right">
+          <span class="status-badge status-dev">⚡ Em dev</span>
+        </div>
+      </div>
+      <div class="projeto-links">
+        <button class="proj-btn proj-btn-primary" onclick="toggleSlide('barbearia')">Ver demo</button>
+        <button class="proj-btn proj-btn-ghost" onclick="toggleSlide('barbearia')">Detalhes</button>
+      </div>
+      <div class="slideshow" id="slideshow-barbearia">
+  <div class="demo-title" style="margin-bottom:12px">Demonstração</div>
+  <div class="slides-wrap">
+    <div class="slides-track" id="track-barbearia">
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#070f0c" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#040c08" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#040c08"/>
+<text x="200" y="23" font-family="sans-serif" font-size="13" font-weight="bold" fill="#00e5a0" text-anchor="middle">✂️ Barbearia — Agende seu horário</text>
+<rect x="16" y="44" width="86" height="70" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="114" y="44" width="86" height="70" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="212" y="44" width="86" height="70" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="310" y="44" width="74" height="70" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<text x="59" y="72" font-family="sans-serif" font-size="18" text-anchor="middle">✂️</text>
+<text x="59" y="88" font-family="sans-serif" font-size="9" font-weight="bold" fill="#e8f8f2" text-anchor="middle">Corte</text>
+<text x="59" y="100" font-family="sans-serif" font-size="9" fill="#00e5a0" text-anchor="middle">R$35 · 30min</text>
+<text x="157" y="72" font-family="sans-serif" font-size="18" text-anchor="middle">🧔</text>
+<text x="157" y="88" font-family="sans-serif" font-size="9" font-weight="bold" fill="#e8f8f2" text-anchor="middle">Barba</text>
+<text x="157" y="100" font-family="sans-serif" font-size="9" fill="#00e5a0" text-anchor="middle">R$25 · 20min</text>
+<text x="255" y="72" font-family="sans-serif" font-size="14" text-anchor="middle">✂️🧔</text>
+<text x="255" y="88" font-family="sans-serif" font-size="9" font-weight="bold" fill="#e8f8f2" text-anchor="middle">Corte+Barba</text>
+<text x="255" y="100" font-family="sans-serif" font-size="9" fill="#00e5a0" text-anchor="middle">R$55 · 50min</text>
+<text x="347" y="72" font-family="sans-serif" font-size="14" text-anchor="middle">💆</text>
+<text x="347" y="88" font-family="sans-serif" font-size="9" font-weight="bold" fill="#e8f8f2" text-anchor="middle">Relaxamento</text>
+<text x="347" y="100" font-family="sans-serif" font-size="9" fill="#00e5a0" text-anchor="middle">R$45 · 40min</text>
+<rect x="16" y="126" width="368" height="62" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<text x="30" y="145" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f8f2">Próximos horários disponíveis</text>
+<rect x="30" y="152" width="70" height="24" rx="6" fill="#00e5a0"/>
+<rect x="108" y="152" width="70" height="24" rx="6" fill="#1e3028"/>
+<rect x="186" y="152" width="70" height="24" rx="6" fill="#1e3028"/>
+<rect x="264" y="152" width="70" height="24" rx="6" fill="#1e3028"/>
+<text x="65" y="168" font-family="sans-serif" font-size="10" font-weight="bold" fill="#080c10" text-anchor="middle">14:00</text>
+<text x="143" y="168" font-family="sans-serif" font-size="10" fill="#5a9a7a" text-anchor="middle">14:30</text>
+<text x="221" y="168" font-family="sans-serif" font-size="10" fill="#5a9a7a" text-anchor="middle">15:00</text>
+<text x="299" y="168" font-family="sans-serif" font-size="10" fill="#5a9a7a" text-anchor="middle">15:30</text>
+<rect x="16" y="196" width="368" height="18" rx="8" fill="#00e5a0"/>
+<text x="200" y="209" font-family="sans-serif" font-size="10" font-weight="bold" fill="#080c10" text-anchor="middle">Agendar com o Fio ✂️</text>
+</svg>
+        <div class="slide-caption">Home — Serviços e agendamento</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#070f0c" rx="8"/>
+<rect x="0" y="0" width="400" height="40" fill="#00e5a0" rx="8"/>
+<rect x="0" y="30" width="400" height="10" fill="#00e5a0"/>
+<circle cx="28" cy="20" r="14" fill="#040c08"/>
+<text x="28" y="25" font-family="sans-serif" font-size="14" text-anchor="middle">✂️</text>
+<text x="56" y="17" font-family="sans-serif" font-size="12" font-weight="bold" fill="#040c08">Fio</text>
+<text x="56" y="30" font-family="sans-serif" font-size="9" fill="rgba(0,0,0,0.6)">● online agora</text>
+<rect x="12" y="50" width="230" height="36" rx="10" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<text x="22" y="64" font-family="sans-serif" font-size="10" fill="#e8f8f2">Ei! Eu sou o Fio ✂️ Qual</text>
+<text x="22" y="78" font-family="sans-serif" font-size="10" fill="#e8f8f2">serviço você quer hoje?</text>
+<rect x="158" y="96" width="230" height="24" rx="10" fill="#00e5a0"/>
+<text x="273" y="112" font-family="sans-serif" font-size="10" fill="#040c08" text-anchor="middle">Corte + Barba por favor</text>
+<rect x="12" y="130" width="210" height="36" rx="10" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<text x="22" y="144" font-family="sans-serif" font-size="10" fill="#e8f8f2">Boa! Corte+Barba 50min.</text>
+<text x="22" y="158" font-family="sans-serif" font-size="10" fill="#e8f8f2">Horários livres hoje:</text>
+<rect x="12" y="174" width="68" height="20" rx="10" fill="#0d1f17" stroke="#00e5a0" stroke-width="1"/>
+<rect x="88" y="174" width="68" height="20" rx="10" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="164" y="174" width="68" height="20" rx="10" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<text x="46" y="188" font-family="sans-serif" font-size="10" fill="#00e5a0" text-anchor="middle">14:00</text>
+<text x="122" y="188" font-family="sans-serif" font-size="10" fill="#5a9a7a" text-anchor="middle">15:00</text>
+<text x="198" y="188" font-family="sans-serif" font-size="10" fill="#5a9a7a" text-anchor="middle">16:00</text>
+<rect x="12" y="202" width="376" height="12" rx="6" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+</svg>
+        <div class="slide-caption">Fio — Assistente de agendamento</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#070f0c" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#040c08" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#040c08"/>
+<text x="16" y="23" font-family="sans-serif" font-size="12" font-weight="bold" fill="#00e5a0">Agenda — Hoje, Domingo 13/04</text>
+<text x="340" y="23" font-family="sans-serif" font-size="10" fill="#5a9a7a">6 agendados</text>
+<rect x="16" y="44" width="368" height="36" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="16" y="86" width="368" height="36" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="16" y="128" width="368" height="36" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="16" y="170" width="368" height="36" rx="8" fill="#0d1f17" stroke="#1e3028" stroke-width="1"/>
+<rect x="28" y="52" width="3" height="20" rx="2" fill="#00e5a0"/>
+<text x="40" y="63" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f8f2">14:00 · João Silva</text>
+<text x="40" y="75" font-family="sans-serif" font-size="9" fill="#5a9a7a">Corte + Barba · 50min</text>
+<rect x="310" y="54" width="60" height="16" rx="8" fill="rgba(0,229,160,0.15)" stroke="rgba(0,229,160,0.3)" stroke-width="1"/>
+<text x="340" y="65" font-family="sans-serif" font-size="8" fill="#00e5a0" text-anchor="middle">Confirmado</text>
+<rect x="28" y="94" width="3" height="20" rx="2" fill="#ffd166"/>
+<text x="40" y="105" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f8f2">14:30 · Maria Costa</text>
+<text x="40" y="117" font-family="sans-serif" font-size="9" fill="#5a9a7a">Corte simples · 30min</text>
+<rect x="310" y="96" width="60" height="16" rx="8" fill="rgba(255,209,102,0.15)" stroke="rgba(255,209,102,0.3)" stroke-width="1"/>
+<text x="340" y="107" font-family="sans-serif" font-size="8" fill="#ffd166" text-anchor="middle">Agendado</text>
+<rect x="28" y="136" width="3" height="20" rx="2" fill="#5a9a7a"/>
+<text x="40" y="147" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f8f2">15:00 · Carlos Melo</text>
+<text x="40" y="159" font-family="sans-serif" font-size="9" fill="#5a9a7a">Barba · 20min</text>
+<rect x="28" y="178" width="3" height="20" rx="2" fill="#5a9a7a"/>
+<text x="40" y="189" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e8f8f2">15:30 · Pedro Alves</text>
+<text x="40" y="201" font-family="sans-serif" font-size="9" fill="#5a9a7a">Corte simples · 30min</text>
+</svg>
+        <div class="slide-caption">Admin — Agenda do dia</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-controls">
+    <button class="slide-btn" onclick="slideMove('barbearia',-1)">←</button>
+    <div class="slide-dots" id="dots-barbearia">
+      <div class="dot active" onclick="slideTo('barbearia',0)" style="background:' + accent + ';width:16px;border-radius:4px"></div>
+      <div class="dot" onclick="slideTo('barbearia',1)" style=""></div>
+      <div class="dot" onclick="slideTo('barbearia',2)" style=""></div>
+    </div>
+    <span class="slide-counter" id="counter-barbearia">1/3</span>
+    <button class="slide-btn" onclick="slideMove('barbearia',1)">→</button>
+  </div>
+</div>
+</div>
+      </div>
+    </div>
+
+    <!-- CHATBOT PARA NEGÓCIOS -->
+    <div class="projeto-card">
+      <div class="projeto-top">
+        <div class="projeto-icon" style="background:rgba(255,77,143,0.1)">🤖</div>
+        <div class="projeto-info">
+          <div class="projeto-nome">Chatbot para Negócios Locais</div>
+          <div class="projeto-desc">Assistente virtual com IA para pequenos comércios do Sertão. Atende clientes, responde dúvidas, apresenta produtos e captura leads 24h por dia. Já implantado na JFShop.</div>
+          <div class="projeto-tags">
+            <span class="tag tag-pink">Claude API</span>
+            <span class="tag tag-blue">Cloudflare Workers</span>
+            <span class="tag tag-green">Supabase RAG</span>
+          </div>
+        </div>
+        <div class="projeto-right">
+          <span class="status-badge status-live">● Live</span>
+        </div>
+      </div>
+      <div class="projeto-links">
+        <button class="proj-btn proj-btn-primary" onclick="toggleSlide('chatbot')">Ver demo</button>
+        <button class="proj-btn proj-btn-ghost" onclick="alert('Entre em contato para uma demonstração!')">Contratar</button>
+      </div>
+      <div class="slideshow" id="slideshow-chatbot">
+  <div class="demo-title" style="margin-bottom:12px">Demonstração</div>
+  <div class="slides-wrap">
+    <div class="slides-track" id="track-chatbot">
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#f8f4ff" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#fff" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#fff"/>
+<rect x="16" y="10" width="80" height="16" rx="4" fill="#e8e0f0"/>
+<rect x="110" y="10" width="60" height="16" rx="4" fill="#e8e0f0"/>
+<rect x="184" y="10" width="60" height="16" rx="4" fill="#e8e0f0"/>
+<rect x="16" y="44" width="368" height="80" rx="8" fill="white" stroke="#e8e0f0" stroke-width="1"/>
+<rect x="16" y="132" width="176" height="60" rx="8" fill="white" stroke="#e8e0f0" stroke-width="1"/>
+<rect x="204" y="132" width="180" height="60" rx="8" fill="white" stroke="#e8e0f0" stroke-width="1"/>
+<rect x="30" y="56" width="120" height="10" rx="4" fill="#e8e0f0"/>
+<rect x="30" y="72" width="200" height="10" rx="4" fill="#e8e0f0"/>
+<rect x="30" y="88" width="160" height="10" rx="4" fill="#e8e0f0"/>
+<circle cx="360" cy="190" r="22" fill="#ff4d8f"/>
+<text x="360" y="196" font-family="sans-serif" font-size="18" fill="white" text-anchor="middle">💬</text>
+<rect x="270" y="148" width="120" height="60" rx="10" fill="white" stroke="#ff4d8f" stroke-width="1.5"/>
+<rect x="270" y="148" width="120" height="24" rx="10" fill="#ff4d8f"/>
+<rect x="270" y="160" width="120" height="12" fill="#ff4d8f"/>
+<text x="330" y="165" font-family="sans-serif" font-size="8" font-weight="bold" fill="white" text-anchor="middle">Max · JFShop</text>
+<text x="280" y="184" font-family="sans-serif" font-size="8" fill="#333">Oi! Posso ajudar? 😊</text>
+<rect x="280" y="192" width="100" height="10" rx="4" fill="#f0e8f8"/>
+</svg>
+        <div class="slide-caption">Widget flutuante no site</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d0a14" rx="8"/>
+<rect x="80" y="6" width="240" height="208" rx="14" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<rect x="80" y="6" width="240" height="36" fill="#ff4d8f" rx="14"/>
+<rect x="80" y="28" width="240" height="14" fill="#ff4d8f"/>
+<circle cx="100" cy="24" r="12" fill="rgba(255,255,255,0.2)"/>
+<text x="100" y="29" font-family="sans-serif" font-size="11" fill="white" text-anchor="middle">🤖</text>
+<text x="148" y="20" font-family="sans-serif" font-size="11" font-weight="bold" fill="white">Max — JFShop</text>
+<text x="148" y="32" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">● respondendo agora</text>
+<rect x="92" y="50" width="160" height="32" rx="8" fill="#1e1a2e"/>
+<text x="102" y="63" font-family="sans-serif" font-size="9" fill="#e8e0f8">Olá! Sou o Max, assistente</text>
+<text x="102" y="75" font-family="sans-serif" font-size="9" fill="#e8e0f8">da JFShop. Como posso ajudar?</text>
+<rect x="148" y="92" width="160" height="20" rx="8" fill="#ff4d8f"/>
+<text x="228" y="106" font-family="sans-serif" font-size="9" fill="white" text-anchor="middle">Tem capinha pra iPhone 14?</text>
+<rect x="92" y="122" width="170" height="32" rx="8" fill="#1e1a2e"/>
+<text x="102" y="135" font-family="sans-serif" font-size="9" fill="#e8e0f8">Sim! Temos capinhas para</text>
+<text x="102" y="147" font-family="sans-serif" font-size="9" fill="#ff9dc8">iPhone 14 a partir de R$29,90 🎉</text>
+<rect x="92" y="164" width="120" height="18" rx="9" fill="#1e1a2e" stroke="#ff4d8f" stroke-width="1"/>
+<rect x="220" y="164" width="90" height="18" rx="9" fill="#1e1a2e" stroke="#2a2040" stroke-width="1"/>
+<text x="152" y="177" font-family="sans-serif" font-size="8" fill="#ff4d8f" text-anchor="middle">Ver capinhas</text>
+<text x="265" y="177" font-family="sans-serif" font-size="8" fill="#7a6a9a" text-anchor="middle">Outros produtos</text>
+<rect x="92" y="192" width="216" height="14" rx="7" fill="#1e1a2e" stroke="#2a2040" stroke-width="1"/>
+<text x="200" y="203" font-family="sans-serif" font-size="8" fill="#7a6a9a" text-anchor="middle">Digite sua mensagem...</text>
+</svg>
+        <div class="slide-caption">Conversa com o assistente Max</div>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#0d0a14" rx="8"/>
+<rect x="0" y="0" width="400" height="36" fill="#0a0810" rx="8"/>
+<rect x="0" y="28" width="400" height="8" fill="#0a0810"/>
+<text x="16" y="23" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ff4d8f">Chatbot Admin — JFShop</text>
+<rect x="16" y="44" width="86" height="50" rx="8" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<rect x="114" y="44" width="86" height="50" rx="8" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<rect x="212" y="44" width="86" height="50" rx="8" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<rect x="310" y="44" width="74" height="50" rx="8" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<text x="59" y="65" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ff4d8f" text-anchor="middle">142</text>
+<text x="59" y="80" font-family="sans-serif" font-size="9" fill="#7a6a9a" text-anchor="middle">conversas</text>
+<text x="157" y="65" font-family="sans-serif" font-size="16" font-weight="bold" fill="#00e5a0" text-anchor="middle">89%</text>
+<text x="157" y="80" font-family="sans-serif" font-size="9" fill="#7a6a9a" text-anchor="middle">resolvidas</text>
+<text x="255" y="65" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffd166" text-anchor="middle">24h</text>
+<text x="255" y="80" font-family="sans-serif" font-size="9" fill="#7a6a9a" text-anchor="middle">disponível</text>
+<text x="347" y="65" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ff9dc8" text-anchor="middle">38</text>
+<text x="347" y="80" font-family="sans-serif" font-size="9" fill="#7a6a9a" text-anchor="middle">leads hoje</text>
+<rect x="16" y="104" width="368" height="28" rx="6" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<rect x="16" y="138" width="368" height="28" rx="6" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<rect x="16" y="172" width="368" height="28" rx="6" fill="#13101e" stroke="#2a2040" stroke-width="1"/>
+<circle cx="32" cy="118" r="5" fill="#00e5a0"/>
+<text x="46" y="122" font-family="sans-serif" font-size="10" fill="#e8e0f8">Ana Paula · "tem iPhone 15?" → Respondida</text>
+<circle cx="32" cy="152" r="5" fill="#ffd166"/>
+<text x="46" y="156" font-family="sans-serif" font-size="10" fill="#e8e0f8">Carlos · "qual o horário?" → Respondida</text>
+<circle cx="32" cy="186" r="5" fill="#ff4d8f"/>
+<text x="46" y="190" font-family="sans-serif" font-size="10" fill="#e8e0f8">Marcos · "tem parcelamento?" → Aguardando</text>
+</svg>
+        <div class="slide-caption">Painel admin — Conversas</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-controls">
+    <button class="slide-btn" onclick="slideMove('chatbot',-1)">←</button>
+    <div class="slide-dots" id="dots-chatbot">
+      <div class="dot active" onclick="slideTo('chatbot',0)" style="background:' + accent + ';width:16px;border-radius:4px"></div>
+      <div class="dot" onclick="slideTo('chatbot',1)" style=""></div>
+      <div class="dot" onclick="slideTo('chatbot',2)" style=""></div>
+    </div>
+    <span class="slide-counter" id="counter-chatbot">1/3</span>
+    <button class="slide-btn" onclick="slideMove('chatbot',1)">→</button>
+  </div>
+</div>
+</div>
+      </div>
+    </div>
+
+    <!-- GYMOS -->
+    <div class="projeto-card">
+      <div class="projeto-top">
+        <div class="projeto-icon" style="background:rgba(127,119,221,0.1)">🏋️</div>
+        <div class="projeto-info">
+          <div class="projeto-nome">GymOS</div>
+          <div class="projeto-desc">Sistema de gestão para academias com acesso por reconhecimento facial, controle de mensalidades, notificações de inadimplência e painel completo para o proprietário.</div>
+          <div class="projeto-tags">
+            <span class="tag tag-blue">React</span>
+            <span class="tag tag-blue">AWS Rekognition</span>
+            <span class="tag tag-green">Supabase</span>
+            <span class="tag tag-orange">Mercado Pago</span>
+          </div>
+        </div>
+        <div class="projeto-right">
+          <span class="status-badge status-concept">◎ Planejado</span>
+        </div>
+      </div>
+      <div class="projeto-links">
+        <button class="proj-btn proj-btn-ghost" onclick="toggleDemo('gymos')">Ver conceito</button>
+      </div>
+      <div class="demo-area" id="demo-gymos">
+        <div class="demo-title">Conceito</div>
+        <div class="demo-features">
+          <div class="demo-feat"><span class="feat-dot" style="background:#7f77dd"></span>Acesso por face (catraca)</div>
+          <div class="demo-feat"><span class="feat-dot" style="background:#7f77dd"></span>Controle de mensalidades</div>
+          <div class="demo-feat"><span class="feat-dot" style="background:#7f77dd"></span>Alerta de inadimplência</div>
+          <div class="demo-feat"><span class="feat-dot" style="background:#7f77dd"></span>Frequência automática</div>
+          <div class="demo-feat"><span class="feat-dot" style="background:#7f77dd"></span>Relatório de receita</div>
+          <div class="demo-feat"><span class="feat-dot" style="background:#7f77dd"></span>App do aluno</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="container section">
+  <div class="section-header">
+    <span class="section-title">Stack técnica</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-item"><div class="skill-icon">⚛️</div><div class="skill-nome">React / Next.js</div><div class="skill-level">Frontend</div></div>
+    <div class="skill-item"><div class="skill-icon">🟢</div><div class="skill-nome">Node.js</div><div class="skill-level">Backend</div></div>
+    <div class="skill-item"><div class="skill-icon">🐘</div><div class="skill-nome">Supabase</div><div class="skill-level">Banco de dados</div></div>
+    <div class="skill-item"><div class="skill-icon">🤖</div><div class="skill-nome">Claude API</div><div class="skill-level">IA generativa</div></div>
+    <div class="skill-item"><div class="skill-icon">👁️</div><div class="skill-nome">AWS Rekognition</div><div class="skill-level">Visão computacional</div></div>
+    <div class="skill-item"><div class="skill-icon">💬</div><div class="skill-nome">Z-API</div><div class="skill-level">WhatsApp</div></div>
+    <div class="skill-item"><div class="skill-icon">💳</div><div class="skill-nome">Mercado Pago</div><div class="skill-level">Pagamentos</div></div>
+    <div class="skill-item"><div class="skill-icon">▲</div><div class="skill-nome">Vercel</div><div class="skill-level">Deploy frontend</div></div>
+    <div class="skill-item"><div class="skill-icon">🚂</div><div class="skill-nome">Railway</div><div class="skill-level">Deploy backend</div></div>
+    <div class="skill-item"><div class="skill-icon">☁️</div><div class="skill-nome">Cloudflare</div><div class="skill-level">Edge / Workers</div></div>
+    <div class="skill-item"><div class="skill-icon">📸</div><div class="skill-nome">Fotografia</div><div class="skill-level">Eventos esportivos</div></div>
+    <div class="skill-item"><div class="skill-icon">🥗</div><div class="skill-nome">Nutrição</div><div class="skill-level">CRN registrado</div></div>
+  </div>
+</div>
+
+<!-- PROPOSTA COMERCIAL -->
+<div class="container section" id="proposta">
+  <div class="section-header">
+    <span class="section-title">Proposta comercial</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div style="text-align:center;margin-bottom:28px">
+    <p style="font-size:15px;color:#6a8fa8;line-height:1.7;max-width:580px;margin:0 auto">Três pacotes pensados para diferentes momentos do seu negócio. Do mais simples ao mais completo — todos incluem suporte e treinamento.</p>
+  </div>
+
+  <!-- PLANOS -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px">
+
+    <!-- STARTER -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:0">
+      <div style="font-size:20px;margin-bottom:10px">🌱</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Starter</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Ideal para pequenos comércios</div>
+      <div style="margin-bottom:16px">
+        <span style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--green)">R$800</span>
+        <span style="font-size:12px;color:var(--muted)"> setup</span>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">+ R$ 100/mês</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;flex:1">
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--green)">✓</span>Chatbot IA para atendimento</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--green)">✓</span>Cardápio digital (QR code)</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--green)">✓</span>Notificações WhatsApp</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--green)">✓</span>Painel admin simples</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--green)">✓</span>1 mês grátis de teste</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--green)">✓</span>Treinamento básico (2h)</div>
+      </div>
+      <a href="https://wa.me/5585996702935?text=Olá Jecivando! Tenho interesse no pacote Starter." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:10px;border-radius:10px;background:transparent;border:1px solid var(--border);color:var(--text);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-decoration:none;transition:all 0.15s" onmouseover="this.style.borderColor='#00e5a0';this.style.color='#00e5a0'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text)'">Quero o Starter →</a>
+    </div>
+
+    <!-- PRO -->
+    <div style="background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:24px;display:flex;flex-direction:column;position:relative">
+      <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#080c10;font-family:'Syne',sans-serif;font-size:10px;font-weight:800;padding:4px 14px;border-radius:20px;letter-spacing:1px;white-space:nowrap">MAIS ESCOLHIDO</div>
+      <div style="font-size:20px;margin-bottom:10px">🚀</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">Pro</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Restaurantes e delivery</div>
+      <div style="margin-bottom:16px">
+        <span style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent)">R$1.800</span>
+        <span style="font-size:12px;color:var(--muted)"> setup</span>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">+ R$ 200/mês</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;flex:1">
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Tudo do Starter</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Sistema de pedidos completo</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Clube de fidelidade com pontos</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Gestão de delivery</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Relatórios de vendas</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Treinamento completo da equipe</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--accent)">✓</span>Suporte 30 dias pós-implantação</div>
+      </div>
+      <a href="https://wa.me/5585996702935?text=Olá Jecivando! Tenho interesse no pacote Pro." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:10px;border-radius:10px;background:var(--accent);color:#080c10;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;text-decoration:none">Quero o Pro →</a>
+    </div>
+
+    <!-- UAN COMPLETO -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column">
+      <div style="font-size:20px;margin-bottom:10px">🏭</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px">UAN Completo</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px">UANs, buffets e refeitórios</div>
+      <div style="margin-bottom:16px">
+        <span style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--pink)">Sob consulta</span>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Projeto personalizado</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;flex:1">
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Tudo do Pro</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Ficha técnica + per capita</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Cardápio ciclo e relatórios PNAE</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Controle de desperdício</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Rastreabilidade completa</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Treinamento intensivo da equipe</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:#6a8fa8"><span style="color:var(--pink)">✓</span>Consultoria nutricional inclusa</div>
+      </div>
+      <a href="https://wa.me/5585996702935?text=Olá Jecivando! Tenho interesse no pacote UAN Completo." target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,77,143,0.3);color:var(--pink);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-decoration:none;transition:all 0.15s" onmouseover="this.style.background='rgba(255,77,143,0.1)'" onmouseout="this.style.background='transparent'">Solicitar proposta →</a>
+    </div>
+
+  </div>
+
+  <!-- GARANTIA -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;text-align:center">
+    <div style="flex:1;min-width:140px">
+      <div style="font-size:22px;margin-bottom:6px">🛡️</div>
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text)">1 mês grátis</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">Teste antes de pagar</div>
+    </div>
+    <div style="flex:1;min-width:140px">
+      <div style="font-size:22px;margin-bottom:6px">🔧</div>
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text)">Suporte incluído</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">Acompanhamento pós-entrega</div>
+    </div>
+    <div style="flex:1;min-width:140px">
+      <div style="font-size:22px;margin-bottom:6px">🎓</div>
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text)">Treinamento real</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">Presencial com a equipe</div>
+    </div>
+    <div style="flex:1;min-width:140px">
+      <div style="font-size:22px;margin-bottom:6px">📍</div>
+      <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text)">Atendimento local</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px">Quixadá e região</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTATO -->
+<div class="container section">
+  <div class="section-header">
+    <span class="section-title">Contato</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="contato-grid">
+    <a href="https://wa.me/5585996702935" target="_blank" rel="noopener noreferrer" class="contato-card">
+      <div class="contato-icon" style="background:rgba(0,229,160,0.1)">💬</div>
+      <div>
+        <div class="contato-label">WhatsApp</div>
+        <div class="contato-valor">(85) 9 9670-2935</div>
+      </div>
+    </a>
+    <a href="https://instagram.com/jecinutri" target="_blank" rel="noopener noreferrer" class="contato-card">
+      <div class="contato-icon" style="background:rgba(255,77,143,0.1)">📷</div>
+      <div>
+        <div class="contato-label">Instagram</div>
+        <div class="contato-valor">@jecinutri</div>
+      </div>
+    </a>
+    <a href="https://github.com/jecivandojb-rgb" target="_blank" rel="noopener noreferrer" class="contato-card">
+      <div class="contato-icon" style="background:rgba(0,212,255,0.1)">💻</div>
+      <div>
+        <div class="contato-label">GitHub</div>
+        <div class="contato-valor">jecivandojb-rgb</div>
+      </div>
+    </a>
+    <a href="mailto:jecivando@yahoo.com.br" class="contato-card">
+      <div class="contato-icon" style="background:rgba(255,122,61,0.1)">✉️</div>
+      <div>
+        <div class="contato-label">Email</div>
+        <div class="contato-valor">jecivando@yahoo.com.br</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-nome">Jecivando Barbosa</div>
+  <div class="footer-desc">Feito com ❤️ no Sertão Central do Ceará · Quixadá-CE</div>
+</div>
+
+<script>
+const slideState = {};
+
+function initSlide(id) {
+  if (!slideState[id]) slideState[id] = { current: 0 };
+}
+
+function getDotColor(id) {
+  const map = { sportshot:'00d4ff', bingo:'ffd166', matulas:'ff7a3d', barbearia:'00e5a0', chatbot:'ff4d8f' };
+  return map[id] || '00d4ff';
+}
+
+function slideTo(id, index) {
+  initSlide(id);
+  const track = document.getElementById('track-' + id);
+  const dots = document.getElementById('dots-' + id);
+  const counter = document.getElementById('counter-' + id);
+  if (!track) return;
+  const total = track.children.length;
+  index = Math.max(0, Math.min(index, total - 1));
+  slideState[id].current = index;
+  track.style.transform = 'translateX(-' + (index * 100) + '%)';
+  if (dots) {
+    Array.from(dots.children).forEach(function(d, i) {
+      if (i === index) {
+        d.classList.add('active');
+        d.style.background = '#' + getDotColor(id);
+        d.style.width = '16px';
+        d.style.borderRadius = '4px';
+      } else {
+        d.classList.remove('active');
+        d.style.background = '';
+        d.style.width = '';
+        d.style.borderRadius = '';
+      }
+    });
+  }
+  if (counter) counter.textContent = (index + 1) + '/' + total;
+}
+
+function slideMove(id, dir) {
+  initSlide(id);
+  const track = document.getElementById('track-' + id);
+  if (!track) return;
+  const total = track.children.length;
+  const next = (slideState[id].current + dir + total) % total;
+  slideTo(id, next);
+}
+
+function toggleSlide(id) {
+  const el = document.getElementById('slideshow-' + id);
+  if (!el) { toggleDemo(id); return; }
+  const isHidden = el.style.display === 'none' || el.style.display === '';
+  el.style.display = isHidden ? 'block' : 'none';
+  if (isHidden) slideTo(id, 0);
+}
+
+function toggleDemo(id) {
+  const el = document.getElementById('demo-' + id);
+  if (el) el.classList.toggle('open');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  ['sportshot','bingo','matulas','barbearia','chatbot'].forEach(function(id) {
+    const el = document.getElementById('slideshow-' + id);
+    if (el) el.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
