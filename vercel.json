@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/nutricao-clinica",
+      "destination": "https://jecivando.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/nutricao-clinica/",
+      "destination": "https://jecivando.com.br/",
+      "permanent": true
+    }
+  ]
+}
