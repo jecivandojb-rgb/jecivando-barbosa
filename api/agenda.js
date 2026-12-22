@@ -13,6 +13,10 @@
  *   POST /api/agenda  { acao:"criar", profissional_id, local_id, servico,
  *                       data, hora, paciente:{nome,whatsapp,nascimento},
  *                       observacao }
+ *     → devolve o agendamento e, quando a conta cobra antecipado, os
+ *       campos da reserva: pagamento_url, reserva_expira_em (ISO) e
+ *       valor_antecipado (número, em reais) — com status
+ *       "aguardando_pagamento" dentro do agendamento.
  *
  * Sem a env VITANUTRI_API_KEY, responde 503 { erro:"sem_chave" } —
  * é o sinal de que falta cadastrar a chave na Vercel.
@@ -229,7 +233,12 @@ module.exports = async function handler(req, res) {
           id: ag.id, status: ag.status, inicio: ag.inicio, fim: ag.fim,
           local_id: ag.local_id || null, local_nome: ag.local_nome || ''
         },
-        confirm_url: up3.corpo.confirm_url || ''
+        confirm_url: up3.corpo.confirm_url || '',
+        // Reserva de antecipação (só vêm preenchidos quando a conta
+        // cobra antecipado e o agendamento nasce "aguardando_pagamento"):
+        pagamento_url: up3.corpo.pagamento_url || '',
+        reserva_expira_em: up3.corpo.reserva_expira_em || '',
+        valor_antecipado: (typeof up3.corpo.valor_antecipado === 'number') ? up3.corpo.valor_antecipado : null
       });
     }
 

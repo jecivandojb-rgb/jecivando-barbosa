@@ -849,6 +849,10 @@ html.js-anim [data-anim="revelar"].vx-in .vx-a{clip-path:inset(0 0 -12% 0)}
 .ag-indisp{margin-top:16px}
 .ag-indisp p{color:var(--algodao-tx2);line-height:1.65;font-size:.95rem}
 .ag-indisp .btn{margin-top:18px}
+.ag-ok .ag-ok-ic.relogio{background:#c07f13}
+.ag-prazo{margin-top:16px;padding:12px 14px;border:1px solid color-mix(in srgb,#c07f13 55%,transparent);background:color-mix(in srgb,#c07f13 8%,transparent);font-size:.95rem;line-height:1.6;color:var(--algodao-tx)}
+.ag-prazo b{font-variant-numeric:tabular-nums}
+.ag-pagar-off{opacity:.45;pointer-events:none}
 @media (max-width:560px){.ag-resumo div{flex-direction:column;gap:2px}.ag-resumo dd{text-align:left}}
 </style>
 </head>
@@ -1620,8 +1624,10 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     profissional_id: '', local_id: '', servico: '',
     dias: [], diaSel: '', slot: null,
     dados: { nome: '', whatsapp: '', nascimento: '', observacao: '' },
-    etapas: [], atual: '', confirm_url: '', resumo: null, erroSugestoes: null
+    etapas: [], atual: '', confirm_url: '', resumo: null, erroSugestoes: null,
+    pagamento_url: '', reserva_expira_em: '', valor_antecipado: null
   };
+  var timerReserva = null;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1652,6 +1658,13 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
     if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
     return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function moeda(v) {
+    try { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v); }
+    catch (e) { return 'R$ ' + String(v).replace('.', ','); }
+  }
+  function pararContagem() {
+    if (timerReserva) { clearInterval(timerReserva); timerReserva = null; }
   }
   function api(caminho, opcoes) {
     return fetch(caminho, opcoes).then(function (r) {
@@ -1696,6 +1709,7 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     return msg ? '<p class="ag-erro" role="alert">' + msg + '</p>' : '';
   }
   function irPara(id) {
+    pararContagem();
     S.atual = id;
     if (id === 'escolha') renderEscolha();
     else if (id === 'horario') renderHorario(true);
@@ -1914,7 +1928,14 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     if (S.dados.nascimento) envio.paciente.nascimento = S.dados.nascimento;
     api('/api/agenda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envio) })
       .then(function (r) {
-        if (r.ok) { S.confirm_url = r.confirm_url || ''; S.resumo = r.agendamento || {}; renderSucesso(); return; }
+        if (r.ok) {
+          S.confirm_url = r.confirm_url || ''; S.resumo = r.agendamento || {};
+          S.pagamento_url = r.pagamento_url || '';
+          S.reserva_expira_em = r.reserva_expira_em || '';
+          S.valor_antecipado = (typeof r.valor_antecipado === 'number') ? r.valor_antecipado : null;
+          if (S.resumo.status === 'aguardando_pagamento' && S.pagamento_url) { renderReserva(); return; }
+          renderSucesso(); return;
+        }
         if (r.erro === 'horario_ocupado' && r.proximos_livres && r.proximos_livres.length) {
           S.erroSugestoes = r.proximos_livres;
           renderRevisao('<b>Esse horário acabou de ser ocupado.</b> Escolha um dos horários livres próximos ou volte e escolha outro dia.');
@@ -1924,6 +1945,61 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
         renderRevisao('<b>Não foi possível agendar.</b> ' + esc(r.mensagem || 'Tente de novo em instantes.'));
       })
       .catch(function () { renderRevisao('<b>Não foi possível agendar.</b> Confira sua conexão e tente de novo.'); });
+  }
+
+  /* ---------------- reserva aguardando pagamento (antecipação) ---------------- */
+  function iniciarContagem() {
+    pararContagem();
+    var alvo = Date.parse(S.reserva_expira_em || '');
+    if (!alvo) return;
+    function tick() {
+      var el = document.getElementById('ag-contagem');
+      if (!el) { pararContagem(); return; }
+      var resto = alvo - Date.now();
+      if (resto <= 0) {
+        var prazo = document.getElementById('ag-prazo');
+        if (prazo) prazo.innerHTML = '<b>O prazo da reserva terminou.</b> Se você já pagou, é só aguardar: a confirmação chega no seu WhatsApp. Se ainda não pagou, faça um novo agendamento para escolher outro horário.';
+        var pagar = document.getElementById('ag-pagar');
+        if (pagar) { pagar.classList.add('ag-pagar-off'); pagar.removeAttribute('href'); }
+        pararContagem();
+        return;
+      }
+      var s = Math.ceil(resto / 1000);
+      var m = Math.floor(s / 60), ss = s % 60;
+      el.textContent = m > 0 ? (m + ':' + (ss < 10 ? '0' : '') + ss + ' min') : (ss + ' s');
+    }
+    tick();
+    timerReserva = setInterval(tick, 1000);
+  }
+  function renderReserva() {
+    S.atual = 'reserva';
+    var localNome = (S.resumo && S.resumo.local_nome) || S.slot.local_nome || '';
+    var h = '<div class="ag-etapa ag-ok">' +
+      '<p class="ag-ok-ic relogio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></p>' +
+      '<p class="ficha-tit">Horário reservado!</p>' +
+      '<p class="ficha-sub">Falta só o pagamento do valor antecipado para a sua consulta ficar <b>confirmada</b>. Enquanto o pagamento não é feito, o horário fica guardado para você — mas a reserva tem prazo.</p>' +
+      '<dl class="ag-resumo">' +
+      (S.profissionais.length > 1 ? linhaResumo('Profissional', esc(nomeProfissional())) : '') +
+      (localNome ? linhaResumo('Local', esc(localNome)) : '') +
+      linhaResumo('Data', '<b>' + esc(dataLonga(S.slot.data)) + '</b>') +
+      linhaResumo('Horário', '<b>' + esc(S.slot.hora) + '</b>') +
+      (S.valor_antecipado != null ? linhaResumo('Valor antecipado', '<b>' + esc(moeda(S.valor_antecipado)) + '</b>') : '') +
+      '</dl>' +
+      '<p class="ag-prazo" id="ag-prazo">⏳ Pague em até <b id="ag-contagem">…</b> para garantir este horário. Depois do prazo, a reserva é cancelada e o horário volta a ficar livre.</p>' +
+      '<div class="ag-acoes">' +
+      '<a class="btn btn-ac" id="ag-pagar" target="_blank" rel="noopener" href="' + esc(S.pagamento_url) + '"><span>Pagar agora</span></a>' +
+      '<button type="button" class="ag-voltar" id="ag-outra">Agendar outra consulta</button>' +
+      '</div>' +
+      '<p class="ficha-sub" style="margin-top:16px">Assim que o pagamento for confirmado, você recebe no WhatsApp <b>' + esc(mascaraZap(S.dados.whatsapp)) + '</b> a confirmação da consulta, com o link para confirmar presença. Se já pagou, pode fechar esta página — a confirmação chega por lá.</p>' +
+      '</div>';
+    corpo.innerHTML = h;
+    iniciarContagem();
+    document.getElementById('ag-outra').addEventListener('click', function () {
+      pararContagem();
+      S.slot = null; S.diaSel = ''; S.erroSugestoes = null; S.confirm_url = '';
+      S.pagamento_url = ''; S.reserva_expira_em = ''; S.valor_antecipado = null;
+      irPara(S.etapas[0]);
+    });
   }
 
   /* ---------------- sucesso ---------------- */
@@ -1947,6 +2023,7 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     corpo.innerHTML = h;
     document.getElementById('ag-outra').addEventListener('click', function () {
       S.slot = null; S.diaSel = ''; S.erroSugestoes = null; S.confirm_url = '';
+      S.pagamento_url = ''; S.reserva_expira_em = ''; S.valor_antecipado = null;
       irPara(S.etapas[0]);
     });
   }
