@@ -798,7 +798,60 @@ html.js-anim [data-anim="revelar"].vx-in .vx-a{clip-path:inset(0 0 -12% 0)}
 @media (prefers-reduced-motion:reduce){
   html.js-anim [data-anim]{opacity:1!important}
   html.js-anim [data-anim] .vx-a{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-}</style><script id="valy-anim-ini">(function(d){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!("IntersectionObserver" in window))return;d.classList.add("js-anim");setTimeout(function(){if(!window.__vxAnim)d.classList.remove("js-anim")},2500)}catch(e){}})(document.documentElement);</script><style id="valy-cor-fotos-cliente">img[src="imagens/01.webp"],img[src="imagens/05.webp"],img[src="imagens/02.webp"]{filter:none!important}</style><style id="valy-cor-botoes">:is(a[data-valy="heroBotao"],a:has(> [data-valy="heroBotao"]),button[data-valy="heroBotao"],a[data-valy="chamadaBotao"],a:has(> [data-valy="chamadaBotao"]),button[data-valy="chamadaBotao"]){background:#328542!important;border-color:#328542!important;color:#ffffff!important}:is(a[data-valy="heroBotao"],a:has(> [data-valy="heroBotao"]),button[data-valy="heroBotao"],a[data-valy="chamadaBotao"],a:has(> [data-valy="chamadaBotao"]),button[data-valy="chamadaBotao"]) :is(span,b,strong,em,i,svg){color:#ffffff!important;-webkit-text-fill-color:#ffffff}</style></head>
+}</style><script id="valy-anim-ini">(function(d){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!("IntersectionObserver" in window))return;d.classList.add("js-anim");setTimeout(function(){if(!window.__vxAnim)d.classList.remove("js-anim")},2500)}catch(e){}})(document.documentElement);</script><style id="valy-cor-fotos-cliente">img[src="imagens/01.webp"],img[src="imagens/05.webp"],img[src="imagens/02.webp"]{filter:none!important}</style><style id="valy-cor-botoes">:is(a[data-valy="heroBotao"],a:has(> [data-valy="heroBotao"]),button[data-valy="heroBotao"],a[data-valy="chamadaBotao"],a:has(> [data-valy="chamadaBotao"]),button[data-valy="chamadaBotao"]){background:#328542!important;border-color:#328542!important;color:#ffffff!important}:is(a[data-valy="heroBotao"],a:has(> [data-valy="heroBotao"]),button[data-valy="heroBotao"],a[data-valy="chamadaBotao"],a:has(> [data-valy="chamadaBotao"]),button[data-valy="chamadaBotao"]) :is(span,b,strong,em,i,svg){color:#ffffff!important;-webkit-text-fill-color:#ffffff}</style><style id="agenda-css">
+/* ---------- agende sua consulta (agenda online via VitaNutri) ---------- */
+.ag-ficha{max-width:880px;margin-inline:auto}
+.ag-passos{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:22px 0 4px;padding:14px 0 0;border-top:1px solid color-mix(in srgb,var(--algodao-tx) 20%,transparent)}
+.ag-passos li{display:flex;align-items:center;gap:8px;font:600 .62rem/1.2 var(--fc);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--algodao-tx2) 75%,transparent)}
+.ag-passos li b{display:grid;place-items:center;width:24px;height:24px;border:1px solid color-mix(in srgb,var(--algodao-tx) 34%,transparent);border-radius:50%;font-size:.66rem;color:var(--algodao-tx2)}
+.ag-passos li.on{color:var(--algodao-tx)}
+.ag-passos li.on b{background:var(--algodao-tx);color:var(--algodao);border-color:var(--algodao-tx)}
+.ag-passos li.feito{color:var(--acento-algodao)}
+.ag-passos li.feito b{background:var(--acento-algodao);color:#fff;border-color:var(--acento-algodao)}
+.ag-etapa{margin-top:8px}
+.ag-grupo-tit{display:flex;align-items:center;gap:10px;font:600 .64rem/1.2 var(--fc);letter-spacing:.16em;text-transform:uppercase;color:var(--algodao-tx2);margin-top:20px}
+.ag-grupo-tit b{color:var(--acento-algodao);font-weight:600}
+.ag-dias{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 8px;scrollbar-width:thin}
+.ag-dia{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:10px 8px;border:1px solid color-mix(in srgb,var(--algodao-tx) 30%,transparent);background:transparent;color:var(--algodao-tx);cursor:pointer;font-family:var(--fc);transition:background-color .3s,color .3s,border-color .3s}
+.ag-dia small{font:600 .6rem/1 var(--fc);letter-spacing:.14em;text-transform:uppercase;color:var(--algodao-tx2)}
+.ag-dia b{font-family:var(--fd);font-weight:var(--fd-peso);font-size:1.35rem;line-height:1.1}
+.ag-dia span{font-size:.68rem;color:var(--algodao-tx2)}
+.ag-dia:hover{border-color:var(--algodao-tx)}
+.ag-dia.on{background:var(--algodao-tx);color:var(--algodao);border-color:var(--algodao-tx)}
+.ag-dia.on small,.ag-dia.on span{color:color-mix(in srgb,var(--algodao) 75%,transparent)}
+.ag-dia:disabled{opacity:.38;cursor:default}
+.ag-dia:disabled:hover{border-color:color-mix(in srgb,var(--algodao-tx) 30%,transparent)}
+.ag-horas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ag-hora{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;padding:7px 14px;border:1px solid color-mix(in srgb,var(--algodao-tx) 30%,transparent);background:transparent;color:var(--algodao-tx);cursor:pointer;font-family:var(--fc);transition:background-color .3s,color .3s,border-color .3s}
+.ag-hora b{font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
+.ag-hora small{font-size:.66rem;letter-spacing:.06em;color:var(--algodao-tx2)}
+.ag-hora:hover{border-color:var(--algodao-tx)}
+.ag-hora.on{background:var(--acento-algodao);color:#fff;border-color:var(--acento-algodao)}
+.ag-hora.on small{color:rgba(255,255,255,.8)}
+.ag-vazio{color:var(--algodao-tx2);font-size:.92rem;line-height:1.6;margin-top:14px}
+.ag-erro{margin-top:18px;padding:12px 14px;border:1px solid #a33b32;background:color-mix(in srgb,#a33b32 8%,transparent);color:#7c2d24;font-size:.9rem;line-height:1.55}
+.ag-erro b{color:#7c2d24}
+.ag-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:26px}
+.ag-acoes .btn{margin-top:0}
+.ag-voltar{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:600 .74rem/1 var(--fc);letter-spacing:.14em;text-transform:uppercase;color:var(--algodao-tx2)}
+.ag-voltar:hover{color:var(--algodao-tx)}
+.ag-resumo{display:grid;gap:0;margin-top:16px;border-top:1px solid color-mix(in srgb,var(--algodao-tx) 20%,transparent)}
+.ag-resumo div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--algodao-tx) 14%,transparent)}
+.ag-resumo dt{font:600 .64rem/1.3 var(--fc);letter-spacing:.16em;text-transform:uppercase;color:var(--algodao-tx2);padding-top:3px}
+.ag-resumo dd{margin:0;text-align:right;font-size:.98rem;color:var(--algodao-tx)}
+.ag-resumo dd b{font-family:var(--fd);font-weight:var(--fd-peso);font-size:1.12rem}
+.ag-ok{text-align:left;margin-top:10px}
+.ag-ok .ag-ok-ic{width:54px;height:54px;border-radius:50%;background:var(--acento-algodao);color:#fff;display:grid;place-items:center;margin-bottom:16px}
+.ag-ok .ag-ok-ic svg{width:26px;height:26px}
+.ag-carregando{display:flex;align-items:center;gap:12px;color:var(--algodao-tx2);font-size:.94rem;margin-top:20px}
+.ag-carregando i{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid color-mix(in srgb,var(--algodao-tx) 25%,transparent);border-top-color:var(--acento-algodao);animation:ag-gira 0.8s linear infinite}
+@keyframes ag-gira{to{transform:rotate(360deg)}}
+.ag-indisp{margin-top:16px}
+.ag-indisp p{color:var(--algodao-tx2);line-height:1.65;font-size:.95rem}
+.ag-indisp .btn{margin-top:18px}
+@media (max-width:560px){.ag-resumo div{flex-direction:column;gap:2px}.ag-resumo dd{text-align:left}}
+</style>
+</head>
 <body class="pg" data-template="nutricao-herbario-01" data-variantes="lente/pranchas/raiz/tela/lista/nota/lugar/bodoni/cacau">
 <div class="prog" id="prog" aria-hidden="true"><i></i></div>
 <header class="topo" id="topo" data-bloco="cabecalho" data-bloco-nome="Cabeçalho">
@@ -1042,6 +1095,25 @@ html.js-anim [data-anim="revelar"].vx-in .vx-a{clip-path:inset(0 0 -12% 0)}
         <summary><span class="faq-n" aria-hidden="true">06</span><span class="faq-q" data-campo="pergunta">E se eu sair do plano em uma semana?</span><span class="faq-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="faq-r"><p data-campo="resposta">Acontece com todo mundo, e não é motivo para desistir. O retorno serve para entender o que saiu do roteiro e ajustar o plano, sem bronca.</p></div>
       </details>
+    </div>
+  </div>
+</section>
+<section class="sec t-fundo2 agendar" id="agendar" data-bloco="agendar" data-bloco-nome="Agende sua consulta">
+  <div class="shell">
+    <div class="sec-cab sec-cab--duas">
+      <div>
+        <p class="rot" data-rev><span class="rot-n">Agenda online</span><i aria-hidden="true"></i><span>Horários em tempo real</span></p>
+        <h2 class="tit" data-rev style="--h2:clamp(2.16rem,4.60vw,5.15rem)"><span class="m" style="--d:0.040s"><span>Agende</span></span> <span class="m" style="--d:0.090s"><span>sua</span></span> <span class="m it" style="--d:0.140s"><span>consulta</span></span></h2>
+      </div>
+      <p class="intro" data-rev style="--d:.12s">Os dias e horários abaixo vêm direto da agenda: o que aparece aqui é o que está livre de verdade. Escolha o melhor momento, confira os dados e pronto — a confirmação chega no seu WhatsApp com o link para confirmar presença.</p>
+    </div>
+    <div class="ficha ag-ficha" id="ag-ficha" data-rev style="--d:.18s">
+      <p class="ficha-cab"><span>Agenda · Jecivando Barbosa</span></p>
+      <p class="ficha-tit">Escolha o dia e a hora</p>
+      <p class="ficha-sub">Sem telefonema e sem espera: o horário escolhido já fica reservado na agenda.</p>
+      <div id="ag-corpo">
+        <p class="ag-carregando"><i aria-hidden="true"></i>Consultando a agenda…</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1534,5 +1606,366 @@ caber();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(caber);
 addEventListener("load",caber);
 var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,260)});
-})()</script></body>
+})()</script><script>
+/* Agende sua consulta — fala só com /api/agenda (proxy do próprio site).
+   A chave do VitaNutri fica no servidor; nada dela passa por aqui. */
+(function () {
+  "use strict";
+  var corpo = document.getElementById('ag-corpo');
+  if (!corpo) return;
+  var WA = 'https://wa.me/5585996702935?text=' + encodeURIComponent('Olá! Vim pelo site e gostaria de marcar uma consulta.');
+
+  var S = {
+    profissionais: [], locais: [], servicos: [],
+    profissional_id: '', local_id: '', servico: '',
+    dias: [], diaSel: '', slot: null,
+    dados: { nome: '', whatsapp: '', nascimento: '', observacao: '' },
+    etapas: [], atual: '', confirm_url: '', resumo: null, erroSugestoes: null
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function hojeISO() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  }
+  function somaDias(iso, n) {
+    var p = iso.split('-'); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10);
+  }
+  function dataLonga(iso) {
+    var p = iso.split('-'); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+    var s = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function diaSemana(iso) {
+    var p = iso.split('-'); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2], 12));
+    var s = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' }).format(d);
+    return s.replace('.', '');
+  }
+  function mascaraZap(v) {
+    var d = String(v || '').replace(/\D/g, '').slice(0, 13);
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function api(caminho, opcoes) {
+    return fetch(caminho, opcoes).then(function (r) {
+      return r.json().catch(function () { return { ok: false, mensagem: 'Resposta inesperada do servidor.' }; });
+    });
+  }
+  function nomeProfissional() {
+    for (var i = 0; i < S.profissionais.length; i++) if (S.profissionais[i].id === S.profissional_id) return S.profissionais[i].nome;
+    return '';
+  }
+  function nomeLocal(id) {
+    for (var i = 0; i < S.locais.length; i++) if (S.locais[i].id === id) return S.locais[i].nome;
+    return '';
+  }
+
+  /* ---------------- indisponível ---------------- */
+  function indisponivel() {
+    corpo.innerHTML =
+      '<div class="ag-indisp"><p>O agendamento online está sendo ativado neste site. ' +
+      'Enquanto isso, você marca pelo WhatsApp, como sempre — a resposta é rápida.</p>' +
+      '<a class="btn btn-ac" target="_blank" rel="noopener" href="' + WA + '"><span>Marcar pelo WhatsApp</span></a></div>';
+  }
+
+  /* ---------------- passos ---------------- */
+  var ROTULOS = { escolha: 'Local e atendimento', horario: 'Dia e hora', dados: 'Seus dados', revisao: 'Revisão' };
+  function passosHTML() {
+    var h = '<ol class="ag-passos" aria-hidden="true">';
+    var idxAtual = S.etapas.indexOf(S.atual);
+    S.etapas.forEach(function (id, i) {
+      var cls = i === idxAtual ? 'on' : (i < idxAtual ? 'feito' : '');
+      h += '<li class="' + cls + '"><b>' + (i < idxAtual ? '✓' : (i + 1)) + '</b>' + ROTULOS[id] + '</li>';
+    });
+    return h + '</ol>';
+  }
+  function acoesHTML(voltarId, continuarTxt) {
+    var h = '<div class="ag-acoes">';
+    if (voltarId) h += '<button type="button" class="ag-voltar" id="' + voltarId + '">← Voltar</button>';
+    if (continuarTxt) h += '<button type="button" class="btn btn-ac" id="ag-continuar">' + continuarTxt + '</button>';
+    return h + '</div>';
+  }
+  function erroHTML(msg) {
+    return msg ? '<p class="ag-erro" role="alert">' + msg + '</p>' : '';
+  }
+  function irPara(id) {
+    S.atual = id;
+    if (id === 'escolha') renderEscolha();
+    else if (id === 'horario') renderHorario(true);
+    else if (id === 'dados') renderDados();
+    else if (id === 'revisao') renderRevisao('');
+    var ficha = document.getElementById('ag-ficha');
+    if (ficha) ficha.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function voltar() {
+    var i = S.etapas.indexOf(S.atual);
+    if (i > 0) irPara(S.etapas[i - 1]);
+  }
+
+  /* ---------------- etapa: escolha ---------------- */
+  function renderEscolha() {
+    var h = passosHTML() + '<div class="ag-etapa">';
+    var n = 0;
+    if (S.locais.length > 1) {
+      n++;
+      h += '<fieldset class="campo campo--radios"><legend><b>0' + n + '</b>Local de atendimento</legend><div class="radios">';
+      h += '<label><input type="radio" name="ag-local" value=""' + (S.local_id === '' ? ' checked' : '') + '><span>Todos os locais</span></label>';
+      S.locais.forEach(function (l) {
+        var rot = l.nome; if (l.cidade && l.nome.toLowerCase().indexOf(l.cidade.toLowerCase()) === -1) rot += ' · ' + l.cidade;
+        h += '<label><input type="radio" name="ag-local" value="' + esc(l.id) + '"' + (S.local_id === l.id ? ' checked' : '') + '><span>' + esc(rot) + '</span></label>';
+      });
+      h += '</div></fieldset>';
+    }
+    if (S.profissionais.length > 1) {
+      n++;
+      h += '<fieldset class="campo campo--radios"><legend><b>0' + n + '</b>Profissional</legend><div class="radios">';
+      S.profissionais.forEach(function (p) {
+        h += '<label><input type="radio" name="ag-prof" value="' + esc(p.id) + '"' + (S.profissional_id === p.id ? ' checked' : '') + '><span>' + esc(p.nome) + '</span></label>';
+      });
+      h += '</div></fieldset>';
+    }
+    if (S.servicos.length) {
+      n++;
+      h += '<label class="campo"><span><b>0' + n + '</b>Atendimento</span><select id="ag-servico">';
+      S.servicos.forEach(function (s) {
+        h += '<option' + (S.servico === s.nome ? ' selected' : '') + '>' + esc(s.nome) + '</option>';
+      });
+      h += '</select></label>';
+    }
+    h += acoesHTML(null, 'Ver dias e horários') + '</div>';
+    corpo.innerHTML = h;
+    corpo.querySelectorAll('input[name="ag-local"]').forEach(function (r) {
+      r.addEventListener('change', function () { S.local_id = r.value; S.slot = null; S.diaSel = ''; });
+    });
+    corpo.querySelectorAll('input[name="ag-prof"]').forEach(function (r) {
+      r.addEventListener('change', function () { S.profissional_id = r.value; S.slot = null; S.diaSel = ''; });
+    });
+    var sel = document.getElementById('ag-servico');
+    if (sel) sel.addEventListener('change', function () { S.servico = sel.value; });
+    document.getElementById('ag-continuar').addEventListener('click', function () { irPara('horario'); });
+  }
+
+  /* ---------------- etapa: horário ---------------- */
+  function carregarDisp() {
+    corpo.innerHTML = passosHTML() + '<p class="ag-carregando"><i aria-hidden="true"></i>Consultando os horários livres…</p>';
+    var de = hojeISO(), ate = somaDias(de, 13);
+    var q = '/api/agenda?acao=disponibilidade&de=' + de + '&ate=' + ate + '&profissional_id=' + encodeURIComponent(S.profissional_id);
+    if (S.local_id) q += '&local_id=' + encodeURIComponent(S.local_id);
+    api(q).then(function (r) {
+      if (!r.ok) { renderHorarioErro(r.mensagem); return; }
+      var grupos = r.profissionais || [];
+      var g = null;
+      for (var i = 0; i < grupos.length; i++) if (grupos[i].profissional_id === S.profissional_id) g = grupos[i];
+      if (!g && grupos.length) g = grupos[0];
+      S.dias = g ? (g.dias || []) : [];
+      if (!S.diaSel || !S.dias.some(function (d) { return d.data === S.diaSel && d.horarios.length; })) {
+        var primeiro = S.dias.filter(function (d) { return d.horarios.length; })[0];
+        S.diaSel = primeiro ? primeiro.data : '';
+        S.slot = null;
+      }
+      renderHorario(false);
+    }).catch(function () { renderHorarioErro(''); });
+  }
+  function renderHorarioErro(msg) {
+    corpo.innerHTML = passosHTML() +
+      '<p class="ag-erro" role="alert"><b>Não consegui consultar a agenda agora.</b> ' + esc(msg || 'Tente de novo em instantes.') + '</p>' +
+      '<div class="ag-acoes"><button type="button" class="ag-voltar" id="ag-tentar">Tentar de novo</button>' +
+      '<a class="btn btn-ac" target="_blank" rel="noopener" href="' + WA + '"><span>Marcar pelo WhatsApp</span></a></div>';
+    document.getElementById('ag-tentar').addEventListener('click', carregarDisp);
+  }
+  function renderHorario(precisaCarregar) {
+    if (precisaCarregar) { carregarDisp(); return; }
+    var total = S.dias.reduce(function (acc, d) { return acc + d.horarios.length; }, 0);
+    var h = passosHTML() + '<div class="ag-etapa">';
+    if (!total) {
+      h += '<p class="ag-vazio">Nenhum horário livre nos próximos 14 dias por aqui. ' +
+        'Fale pelo WhatsApp que a gente encontra um momento para você.</p>' +
+        '<div class="ag-acoes"><a class="btn btn-ac" target="_blank" rel="noopener" href="' + WA + '"><span>Marcar pelo WhatsApp</span></a></div></div>';
+      corpo.innerHTML = h;
+      return;
+    }
+    h += '<p class="ag-grupo-tit"><b>01</b>Escolha o dia</p><div class="ag-dias" role="group" aria-label="Dias disponíveis">';
+    S.dias.forEach(function (d) {
+      var livre = d.horarios.length > 0;
+      h += '<button type="button" class="ag-dia' + (d.data === S.diaSel ? ' on' : '') + '" data-data="' + d.data + '"' + (livre ? '' : ' disabled') + '>' +
+        '<small>' + esc(diaSemana(d.data)) + '</small><b>' + d.data.slice(8, 10) + '</b>' +
+        '<span>' + (livre ? (d.horarios.length + (d.horarios.length === 1 ? ' horário' : ' horários')) : 'sem horários') + '</span></button>';
+    });
+    h += '</div>';
+    var dia = S.dias.filter(function (d) { return d.data === S.diaSel; })[0];
+    h += '<p class="ag-grupo-tit"><b>02</b>Escolha a hora' + (dia ? ' — ' + esc(dataLonga(dia.data)) : '') + '</p><div class="ag-horas" role="group" aria-label="Horários disponíveis">';
+    if (dia) {
+      dia.horarios.forEach(function (hr) {
+        var sel = S.slot && S.slot.data === dia.data && S.slot.hora === hr.hora && (S.slot.local_id || '') === (hr.local_id || '');
+        h += '<button type="button" class="ag-hora' + (sel ? ' on' : '') + '" data-hora="' + hr.hora + '" data-local="' + esc(hr.local_id || '') + '">' +
+          '<b>' + hr.hora + '</b>' + (hr.local_nome && S.locais.length > 1 && !S.local_id ? '<small>' + esc(hr.local_nome) + '</small>' : '') + '</button>';
+      });
+    }
+    h += '</div><p class="ag-erro" role="alert" id="ag-erro-hora" hidden>Escolha um horário para continuar.</p>';
+    h += acoesHTML(S.etapas.indexOf('horario') > 0 ? 'ag-voltar' : null, 'Continuar') + '</div>';
+    corpo.innerHTML = h;
+    corpo.querySelectorAll('.ag-dia').forEach(function (b) {
+      b.addEventListener('click', function () {
+        S.diaSel = b.getAttribute('data-data'); S.slot = null; renderHorario(false);
+      });
+    });
+    corpo.querySelectorAll('.ag-hora').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lid = b.getAttribute('data-local') || '';
+        S.slot = { data: S.diaSel, hora: b.getAttribute('data-hora'), local_id: lid, local_nome: lid ? nomeLocal(lid) : '' };
+        renderHorario(false);
+      });
+    });
+    var bv = document.getElementById('ag-voltar');
+    if (bv) bv.addEventListener('click', voltar);
+    document.getElementById('ag-continuar').addEventListener('click', function () {
+      if (!S.slot) { document.getElementById('ag-erro-hora').hidden = false; return; }
+      irPara('dados');
+    });
+  }
+
+  /* ---------------- etapa: dados ---------------- */
+  function renderDados() {
+    var h = passosHTML() + '<div class="ag-etapa">' +
+      '<label class="campo"><span><b>01</b>Seu nome</span><input id="ag-nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" value="' + esc(S.dados.nome) + '"></label>' +
+      '<label class="campo"><span><b>02</b>WhatsApp</span><input id="ag-zap" type="tel" autocomplete="tel" inputmode="tel" placeholder="(85) 99999-9999" value="' + esc(mascaraZap(S.dados.whatsapp)) + '"></label>' +
+      '<div class="campo-duplo">' +
+      '<label class="campo"><span><b>03</b>Nascimento (opcional)</span><input id="ag-nasc" type="date" value="' + esc(S.dados.nascimento) + '"></label>' +
+      '<label class="campo"><span><b>04</b>Quer contar algo antes? (opcional)</span><textarea id="ag-obs" rows="2" placeholder="Um exame recente, uma restrição, um remédio que usa…">' + esc(S.dados.observacao) + '</textarea></label>' +
+      '</div>' +
+      '<p class="ag-erro" role="alert" id="ag-erro-dados" hidden></p>' +
+      acoesHTML('ag-voltar', 'Revisar agendamento') + '</div>';
+    corpo.innerHTML = h;
+    var zap = document.getElementById('ag-zap');
+    zap.addEventListener('input', function () { zap.value = mascaraZap(zap.value); });
+    document.getElementById('ag-voltar').addEventListener('click', function () { guardarDados(); voltar(); });
+    document.getElementById('ag-continuar').addEventListener('click', function () {
+      guardarDados();
+      var erro = document.getElementById('ag-erro-dados');
+      var digitos = S.dados.whatsapp.replace(/\D/g, '');
+      if (S.dados.nome.trim().length < 2) { erro.textContent = 'Diga o seu nome para a gente reservar o horário.'; erro.hidden = false; return; }
+      if (digitos.length < 10 || digitos.length > 11) { erro.textContent = 'Confira o WhatsApp: DDD + número (10 ou 11 dígitos).'; erro.hidden = false; return; }
+      irPara('revisao');
+    });
+  }
+  function guardarDados() {
+    var n = document.getElementById('ag-nome'), z = document.getElementById('ag-zap'),
+        ns = document.getElementById('ag-nasc'), o = document.getElementById('ag-obs');
+    if (n) S.dados.nome = n.value;
+    if (z) S.dados.whatsapp = z.value;
+    if (ns) S.dados.nascimento = ns.value;
+    if (o) S.dados.observacao = o.value;
+  }
+
+  /* ---------------- etapa: revisão ---------------- */
+  function linhaResumo(rot, val) { return '<div><dt>' + rot + '</dt><dd>' + val + '</dd></div>'; }
+  function renderRevisao(erro) {
+    var h = passosHTML() + '<div class="ag-etapa"><dl class="ag-resumo">';
+    if (S.profissionais.length > 1) h += linhaResumo('Profissional', esc(nomeProfissional()));
+    if (S.servico) h += linhaResumo('Atendimento', esc(S.servico));
+    if (S.slot.local_nome) h += linhaResumo('Local', esc(S.slot.local_nome));
+    h += linhaResumo('Data', '<b>' + esc(dataLonga(S.slot.data)) + '</b>');
+    h += linhaResumo('Horário', '<b>' + esc(S.slot.hora) + '</b>');
+    h += linhaResumo('Nome', esc(S.dados.nome));
+    h += linhaResumo('WhatsApp', esc(mascaraZap(S.dados.whatsapp)));
+    h += '</dl>';
+    if (erro) h += erroHTML(erro);
+    if (S.erroSugestoes && S.erroSugestoes.length) {
+      h += '<p class="ag-grupo-tit"><b>→</b>Horários livres próximos</p><div class="ag-horas">';
+      S.erroSugestoes.forEach(function (s, i) {
+        h += '<button type="button" class="ag-hora ag-sugestao" data-i="' + i + '"><b>' + esc(s.hora) + '</b><small>' + esc(dataLonga(s.data)) + '</small></button>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="ag-acoes"><button type="button" class="ag-voltar" id="ag-voltar">← Voltar</button>' +
+      '<button type="button" class="btn btn-ac" id="ag-confirmar">Confirmar agendamento</button></div></div>';
+    corpo.innerHTML = h;
+    corpo.querySelectorAll('.ag-sugestao').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var s = S.erroSugestoes[+b.getAttribute('data-i')];
+        S.slot = { data: s.data, hora: s.hora, local_id: S.slot.local_id || '', local_nome: S.slot.local_nome || '' };
+        S.diaSel = s.data; S.erroSugestoes = null;
+        renderRevisao('<b>Horário ajustado.</b> Confira o novo dia e hora acima e confirme.');
+      });
+    });
+    document.getElementById('ag-voltar').addEventListener('click', voltar);
+    document.getElementById('ag-confirmar').addEventListener('click', confirmar);
+  }
+  function confirmar() {
+    var btn = document.getElementById('ag-confirmar');
+    btn.disabled = true; btn.querySelector('span') ? btn.querySelector('span').textContent = 'Reservando…' : btn.textContent = 'Reservando…';
+    var envio = {
+      acao: 'criar',
+      profissional_id: S.profissional_id,
+      data: S.slot.data, hora: S.slot.hora,
+      paciente: { nome: S.dados.nome.trim(), whatsapp: S.dados.whatsapp.replace(/\D/g, '') },
+      observacao: S.dados.observacao || ''
+    };
+    if (S.slot.local_id) envio.local_id = S.slot.local_id;
+    else if (S.local_id) envio.local_id = S.local_id;
+    if (S.servico) envio.servico = S.servico;
+    if (S.dados.nascimento) envio.paciente.nascimento = S.dados.nascimento;
+    api('/api/agenda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(envio) })
+      .then(function (r) {
+        if (r.ok) { S.confirm_url = r.confirm_url || ''; S.resumo = r.agendamento || {}; renderSucesso(); return; }
+        if (r.erro === 'horario_ocupado' && r.proximos_livres && r.proximos_livres.length) {
+          S.erroSugestoes = r.proximos_livres;
+          renderRevisao('<b>Esse horário acabou de ser ocupado.</b> Escolha um dos horários livres próximos ou volte e escolha outro dia.');
+          return;
+        }
+        S.erroSugestoes = null;
+        renderRevisao('<b>Não foi possível agendar.</b> ' + esc(r.mensagem || 'Tente de novo em instantes.'));
+      })
+      .catch(function () { renderRevisao('<b>Não foi possível agendar.</b> Confira sua conexão e tente de novo.'); });
+  }
+
+  /* ---------------- sucesso ---------------- */
+  function renderSucesso() {
+    S.atual = 'sucesso';
+    var localNome = (S.resumo && S.resumo.local_nome) || S.slot.local_nome || '';
+    var h = '<div class="ag-etapa ag-ok">' +
+      '<p class="ag-ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 10 18 19.5 6.5"/></svg></p>' +
+      '<p class="ficha-tit">Consulta marcada!</p>' +
+      '<dl class="ag-resumo">' +
+      (S.profissionais.length > 1 ? linhaResumo('Profissional', esc(nomeProfissional())) : '') +
+      (localNome ? linhaResumo('Local', esc(localNome)) : '') +
+      linhaResumo('Data', '<b>' + esc(dataLonga(S.slot.data)) + '</b>') +
+      linhaResumo('Horário', '<b>' + esc(S.slot.hora) + '</b>') +
+      '</dl>' +
+      '<p class="ficha-sub" style="margin-top:16px">Você vai receber no WhatsApp <b>' + esc(mascaraZap(S.dados.whatsapp)) + '</b> a confirmação com o link para confirmar presença. Guarde esse link: é por ele que você confirma ou remarca.</p>' +
+      '<div class="ag-acoes">' +
+      (S.confirm_url ? '<a class="btn btn-ac" target="_blank" rel="noopener" href="' + esc(S.confirm_url) + '"><span>Ver minha confirmação</span></a>' : '') +
+      '<button type="button" class="ag-voltar" id="ag-outra">Agendar outra consulta</button>' +
+      '</div></div>';
+    corpo.innerHTML = h;
+    document.getElementById('ag-outra').addEventListener('click', function () {
+      S.slot = null; S.diaSel = ''; S.erroSugestoes = null; S.confirm_url = '';
+      irPara(S.etapas[0]);
+    });
+  }
+
+  /* ---------------- início ---------------- */
+  corpo.innerHTML = '<p class="ag-carregando"><i aria-hidden="true"></i>Consultando a agenda…</p>';
+  api('/api/agenda?acao=profissionais').then(function (r) {
+    if (!r.ok || !r.profissionais || !r.profissionais.length) { indisponivel(); return; }
+    S.profissionais = r.profissionais; S.locais = r.locais || []; S.servicos = r.servicos || [];
+    S.profissional_id = S.profissionais[0].id;
+    var principal = null;
+    S.locais.forEach(function (l) { if (l.principal) principal = l; });
+    S.local_id = (S.locais.length > 1 && principal) ? principal.id : '';
+    S.servico = S.servicos.length ? S.servicos[0].nome : '';
+    var precisaEscolha = S.locais.length > 1 || S.profissionais.length > 1 || S.servicos.length > 0;
+    S.etapas = (precisaEscolha ? ['escolha'] : []).concat(['horario', 'dados', 'revisao']);
+    irPara(S.etapas[0]);
+  }).catch(indisponivel);
+})();
+</script>
+</body>
 </html>
