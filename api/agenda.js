@@ -10,6 +10,9 @@
  * Rotas (tudo nesta mesma função, pelo parâmetro "acao"):
  *   GET  /api/agenda?acao=profissionais
  *   GET  /api/agenda?acao=disponibilidade&profissional_id=&local_id=&de=&ate=
+ *     → cada horário traz também o "status" da vitrine de escassez
+ *       ("livre" | "escasso" | "ocupado"), repassado da API; resposta
+ *       antiga sem o campo segue sem ele e o widget trata como livre.
  *   POST /api/agenda  { acao:"criar", profissional_id, local_id, servico,
  *                       data, hora, paciente:{nome,whatsapp,nascimento},
  *                       observacao }
@@ -182,7 +185,12 @@ module.exports = async function handler(req, res) {
               return {
                 data: d.data,
                 horarios: (d.horarios || []).map(function (h) {
-                  return { hora: h.hora, inicio: h.inicio, fim: h.fim, local_id: h.local_id || null, local_nome: h.local_nome || '' };
+                  var saida = { hora: h.hora, inicio: h.inicio, fim: h.fim, local_id: h.local_id || null, local_nome: h.local_nome || '' };
+                  // Status da vitrine (escassez): repassa só os valores
+                  // conhecidos; sem status na origem, o campo não sai
+                  // e o widget trata o horário como livre (compatível).
+                  if (h.status === 'livre' || h.status === 'escasso' || h.status === 'ocupado') saida.status = h.status;
+                  return saida;
                 })
               };
             })

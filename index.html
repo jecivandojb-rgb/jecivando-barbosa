@@ -828,6 +828,12 @@ html.js-anim [data-anim="revelar"].vx-in .vx-a{clip-path:inset(0 0 -12% 0)}
 .ag-hora:hover{border-color:var(--algodao-tx)}
 .ag-hora.on{background:var(--acento-algodao);color:#fff;border-color:var(--acento-algodao)}
 .ag-hora.on small{color:rgba(255,255,255,.8)}
+.ag-hora.indisp{position:relative;overflow:hidden;color:var(--algodao-tx2);cursor:default;border-color:color-mix(in srgb,var(--algodao-tx) 18%,transparent)}
+.ag-hora.indisp b{position:relative}
+.ag-hora.indisp b::before{content:'';position:absolute;top:50%;transform:translateY(-50%);left:-15px;right:-15px;height:7px;background:#2563eb}
+.ag-hora.indisp small{color:var(--algodao-tx2)}
+.ag-hora.indisp:hover{border-color:color-mix(in srgb,var(--algodao-tx) 18%,transparent)}
+.ag-legenda{font-size:.72rem;color:var(--algodao-tx2);margin-top:10px}
 .ag-vazio{color:var(--algodao-tx2);font-size:.92rem;line-height:1.6;margin-top:14px}
 .ag-erro{margin-top:18px;padding:12px 14px;border:1px solid #a33b32;background:color-mix(in srgb,#a33b32 8%,transparent);color:#7c2d24;font-size:.9rem;line-height:1.55}
 .ag-erro b{color:#7c2d24}
@@ -1679,6 +1685,11 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     for (var i = 0; i < S.locais.length; i++) if (S.locais[i].id === id) return S.locais[i].nome;
     return '';
   }
+  /* Status da vitrine (escassez): "escasso"/"ocupado" aparecem com a
+     faixa azul e não são clicáveis. Sem o campo (resposta antiga da
+     API), o horário é tratado como livre, como sempre foi. */
+  function ehLivre(hr) { return !hr.status || hr.status === 'livre'; }
+  function livresNoDia(d) { return (d.horarios || []).filter(ehLivre).length; }
 
   /* ---------------- indisponível ---------------- */
   function indisponivel() {
@@ -1779,10 +1790,20 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
       for (var i = 0; i < grupos.length; i++) if (grupos[i].profissional_id === S.profissional_id) g = grupos[i];
       if (!g && grupos.length) g = grupos[0];
       S.dias = g ? (g.dias || []) : [];
-      if (!S.diaSel || !S.dias.some(function (d) { return d.data === S.diaSel && d.horarios.length; })) {
-        var primeiro = S.dias.filter(function (d) { return d.horarios.length; })[0];
+      if (!S.diaSel || !S.dias.some(function (d) { return d.data === S.diaSel && livresNoDia(d) > 0; })) {
+        var primeiro = S.dias.filter(function (d) { return livresNoDia(d) > 0; })[0];
         S.diaSel = primeiro ? primeiro.data : '';
         S.slot = null;
+      }
+      if (S.slot) {
+        /* Se o horário guardado virou indisponível (faixa ou ocupado),
+           ele sai da seleção: nunca entra nas etapas de dados/revisão. */
+        var dSlot = null, hSlot = null;
+        S.dias.forEach(function (d) { if (d.data === S.slot.data) dSlot = d; });
+        if (dSlot) dSlot.horarios.forEach(function (hr) {
+          if (hr.hora === S.slot.hora && (hr.local_id || '') === (S.slot.local_id || '')) hSlot = hr;
+        });
+        if (!hSlot || !ehLivre(hSlot)) S.slot = null;
       }
       renderHorario(false);
     }).catch(function () { renderHorarioErro(''); });
@@ -1796,7 +1817,7 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
   }
   function renderHorario(precisaCarregar) {
     if (precisaCarregar) { carregarDisp(); return; }
-    var total = S.dias.reduce(function (acc, d) { return acc + d.horarios.length; }, 0);
+    var total = S.dias.reduce(function (acc, d) { return acc + livresNoDia(d); }, 0);
     var h = passosHTML() + '<div class="ag-etapa">';
     if (!total) {
       h += '<p class="ag-vazio">Nenhum horário livre nos próximos 14 dias por aqui. ' +
@@ -1807,22 +1828,34 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     }
     h += '<p class="ag-grupo-tit"><b>01</b>Escolha o dia</p><div class="ag-dias" role="group" aria-label="Dias disponíveis">';
     S.dias.forEach(function (d) {
-      var livre = d.horarios.length > 0;
+      var nLivres = livresNoDia(d);
+      var livre = nLivres > 0;
       h += '<button type="button" class="ag-dia' + (d.data === S.diaSel ? ' on' : '') + '" data-data="' + d.data + '"' + (livre ? '' : ' disabled') + '>' +
         '<small>' + esc(diaSemana(d.data)) + '</small><b>' + d.data.slice(8, 10) + '</b>' +
-        '<span>' + (livre ? (d.horarios.length + (d.horarios.length === 1 ? ' horário' : ' horários')) : 'sem horários') + '</span></button>';
+        '<span>' + (livre ? (nLivres + (nLivres === 1 ? ' horário' : ' horários')) : 'sem horários') + '</span></button>';
     });
     h += '</div>';
     var dia = S.dias.filter(function (d) { return d.data === S.diaSel; })[0];
     h += '<p class="ag-grupo-tit"><b>02</b>Escolha a hora' + (dia ? ' — ' + esc(dataLonga(dia.data)) : '') + '</p><div class="ag-horas" role="group" aria-label="Horários disponíveis">';
+    var temIndisp = false;
     if (dia) {
       dia.horarios.forEach(function (hr) {
+        var localHTML = (hr.local_nome && S.locais.length > 1 && !S.local_id) ? '<small>' + esc(hr.local_nome) + '</small>' : '';
+        if (!ehLivre(hr)) {
+          /* Escasso/ocupado: aparece com a faixa azul, sem ser botão —
+             não é clicável e nunca vira seleção. */
+          temIndisp = true;
+          h += '<span class="ag-hora indisp" aria-disabled="true"><b>' + hr.hora + '</b>' + localHTML + '</span>';
+          return;
+        }
         var sel = S.slot && S.slot.data === dia.data && S.slot.hora === hr.hora && (S.slot.local_id || '') === (hr.local_id || '');
         h += '<button type="button" class="ag-hora' + (sel ? ' on' : '') + '" data-hora="' + hr.hora + '" data-local="' + esc(hr.local_id || '') + '">' +
-          '<b>' + hr.hora + '</b>' + (hr.local_nome && S.locais.length > 1 && !S.local_id ? '<small>' + esc(hr.local_nome) + '</small>' : '') + '</button>';
+          '<b>' + hr.hora + '</b>' + localHTML + '</button>';
       });
     }
-    h += '</div><p class="ag-erro" role="alert" id="ag-erro-hora" hidden>Escolha um horário para continuar.</p>';
+    h += '</div>';
+    if (temIndisp) h += '<p class="ag-legenda">Horários com a faixa azul estão indisponíveis.</p>';
+    h += '<p class="ag-erro" role="alert" id="ag-erro-hora" hidden>Escolha um horário para continuar.</p>';
     h += acoesHTML(S.etapas.indexOf('horario') > 0 ? 'ag-voltar' : null, 'Continuar') + '</div>';
     corpo.innerHTML = h;
     corpo.querySelectorAll('.ag-dia').forEach(function (b) {
@@ -1831,6 +1864,7 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
       });
     });
     corpo.querySelectorAll('.ag-hora').forEach(function (b) {
+      if (b.classList.contains('indisp')) return;
       b.addEventListener('click', function () {
         var lid = b.getAttribute('data-local') || '';
         S.slot = { data: S.diaSel, hora: b.getAttribute('data-hora'), local_id: lid, local_nome: lid ? nomeLocal(lid) : '' };
