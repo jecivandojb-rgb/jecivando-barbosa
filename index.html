@@ -1778,35 +1778,69 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
   }
 
   /* ---------------- etapa: horário ---------------- */
-  function carregarDisp() {
-    corpo.innerHTML = passosHTML() + '<p class="ag-carregando"><i aria-hidden="true"></i>Consultando os horários livres…</p>';
+  /* A disponibilidade é consultada ao entrar na etapa e RECONSULTADA
+     sem trocar a tela (revalidarDisp) ao trocar de dia, ao clicar num
+     horário, quando a aba volta a ter foco e a cada minuto com a etapa
+     aberta: o retrato não envelhece — horário que venceu ou entrou na
+     antecedência mínima volta da API como "ocupado", ganha a faixa
+     azul e sai da seleção. A consulta é uma só por vez (voo único),
+     compartilhada entre a entrada na etapa e as reconsultas. */
+  var dispVoo = null, dispUltima = 0, dispErroMsg = '';
+  function buscarDisp() {
+    if (dispVoo) return dispVoo;
     var de = hojeISO(), ate = somaDias(de, 13);
     var q = '/api/agenda?acao=disponibilidade&de=' + de + '&ate=' + ate + '&profissional_id=' + encodeURIComponent(S.profissional_id);
     if (S.local_id) q += '&local_id=' + encodeURIComponent(S.local_id);
-    api(q).then(function (r) {
-      if (!r.ok) { renderHorarioErro(r.mensagem); return; }
-      var grupos = r.profissionais || [];
-      var g = null;
-      for (var i = 0; i < grupos.length; i++) if (grupos[i].profissional_id === S.profissional_id) g = grupos[i];
-      if (!g && grupos.length) g = grupos[0];
-      S.dias = g ? (g.dias || []) : [];
-      if (!S.diaSel || !S.dias.some(function (d) { return d.data === S.diaSel && livresNoDia(d) > 0; })) {
-        var primeiro = S.dias.filter(function (d) { return livresNoDia(d) > 0; })[0];
-        S.diaSel = primeiro ? primeiro.data : '';
-        S.slot = null;
-      }
-      if (S.slot) {
-        /* Se o horário guardado virou indisponível (faixa ou ocupado),
-           ele sai da seleção: nunca entra nas etapas de dados/revisão. */
-        var dSlot = null, hSlot = null;
-        S.dias.forEach(function (d) { if (d.data === S.slot.data) dSlot = d; });
-        if (dSlot) dSlot.horarios.forEach(function (hr) {
-          if (hr.hora === S.slot.hora && (hr.local_id || '') === (S.slot.local_id || '')) hSlot = hr;
-        });
-        if (!hSlot || !ehLivre(hSlot)) S.slot = null;
-      }
+    dispVoo = api(q).then(function (r) {
+      dispVoo = null; dispUltima = Date.now();
+      if (!r || !r.ok) { dispErroMsg = (r && r.mensagem) || ''; return null; }
+      return r;
+    }, function () { dispVoo = null; return null; });
+    return dispVoo;
+  }
+  function aplicarDisp(r) {
+    var grupos = r.profissionais || [];
+    var g = null;
+    for (var i = 0; i < grupos.length; i++) if (grupos[i].profissional_id === S.profissional_id) g = grupos[i];
+    if (!g && grupos.length) g = grupos[0];
+    S.dias = g ? (g.dias || []) : [];
+    if (!S.diaSel || !S.dias.some(function (d) { return d.data === S.diaSel && livresNoDia(d) > 0; })) {
+      var primeiro = S.dias.filter(function (d) { return livresNoDia(d) > 0; })[0];
+      S.diaSel = primeiro ? primeiro.data : '';
+      S.slot = null;
+    }
+    if (S.slot) {
+      /* Se o horário guardado virou indisponível (faixa ou ocupado),
+         ele sai da seleção: nunca entra nas etapas de dados/revisão. */
+      var dSlot = null, hSlot = null;
+      S.dias.forEach(function (d) { if (d.data === S.slot.data) dSlot = d; });
+      if (dSlot) dSlot.horarios.forEach(function (hr) {
+        if (hr.hora === S.slot.hora && (hr.local_id || '') === (S.slot.local_id || '')) hSlot = hr;
+      });
+      if (!hSlot || !ehLivre(hSlot)) S.slot = null;
+    }
+  }
+  function carregarDisp() {
+    corpo.innerHTML = passosHTML() + '<p class="ag-carregando"><i aria-hidden="true"></i>Consultando os horários livres…</p>';
+    buscarDisp().then(function (r) {
+      if (!r) { renderHorarioErro(dispErroMsg); return; }
+      aplicarDisp(r);
       renderHorario(false);
-    }).catch(function () { renderHorarioErro(''); });
+    });
+  }
+  /* Reconsulta silenciosa: mantém a tela e só troca os dados quando a
+     resposta chega. Se falhar, o retrato atual fica — nada de tela de
+     erro por causa de uma atualização de fundo. Sem "forcar", ignora
+     chamadas coladas numa consulta recém-feita (foco + visibilidade
+     disparam juntos). */
+  function revalidarDisp(forcar) {
+    if (S.atual !== 'horario') return;
+    if (!forcar && Date.now() - dispUltima < 8000) return;
+    buscarDisp().then(function (r) {
+      if (!r || S.atual !== 'horario') return;
+      aplicarDisp(r);
+      renderHorario(false);
+    });
   }
   function renderHorarioErro(msg) {
     corpo.innerHTML = passosHTML() +
@@ -1861,6 +1895,10 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
     corpo.querySelectorAll('.ag-dia').forEach(function (b) {
       b.addEventListener('click', function () {
         S.diaSel = b.getAttribute('data-data'); S.slot = null; renderHorario(false);
+        /* Trocar de dia reconsulta a agenda: o retrato pode ter
+           envelhecido com a aba aberta (horário que venceu ganha a
+           faixa assim que a resposta chega). */
+        revalidarDisp(true);
       });
     });
     corpo.querySelectorAll('.ag-hora').forEach(function (b) {
@@ -1869,6 +1907,9 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
         var lid = b.getAttribute('data-local') || '';
         S.slot = { data: S.diaSel, hora: b.getAttribute('data-hora'), local_id: lid, local_nome: lid ? nomeLocal(lid) : '' };
         renderHorario(false);
+        /* Clicar num horário também reconsulta: se ele tiver vencido
+           desde a última consulta, a seleção cai e a faixa aparece. */
+        revalidarDisp(true);
       });
     });
     var bv = document.getElementById('ag-voltar');
@@ -2061,6 +2102,16 @@ var t=0;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(caber,
       irPara(S.etapas[0]);
     });
   }
+
+  /* Retrato sempre fresco: aba que volta a aparecer ou janela que
+     ganha foco reconsultam a agenda (sem trocar a tela), e a cada
+     minuto com a etapa de horário aberta os horários que venceram
+     ganham a faixa azul sozinhos. Fora da etapa, é tudo ignorado. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') revalidarDisp(false);
+  });
+  window.addEventListener('focus', function () { revalidarDisp(false); });
+  setInterval(function () { revalidarDisp(false); }, 60000);
 
   /* ---------------- início ---------------- */
   corpo.innerHTML = '<p class="ag-carregando"><i aria-hidden="true"></i>Consultando a agenda…</p>';
