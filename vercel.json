@@ -1,5 +1,5 @@
 {
-  "redirects": [
+  "cleanUrls": true, "redirects": [
     {
       "source": "/nutricao-clinica",
       "destination": "https://jecivando.com.br/",
