@@ -1,14 +1,31 @@
 {
-  "cleanUrls": true, "redirects": [
-    {
-      "source": "/nutricao-clinica",
-      "destination": "https://jecivando.com.br/",
-      "permanent": true
-    },
-    {
-      "source": "/nutricao-clinica/",
-      "destination": "https://jecivando.com.br/",
-      "permanent": true
-    }
+  "cleanUrls": true,
+  "redirects": [
+    {"source": "/nutricao-clinica", "destination": "https://jecivando.com.br/", "permanent": true},
+    {"source": "/nutricao-clinica/", "destination": "https://jecivando.com.br/", "permanent": true},
+    {"source": "/blog/saude-intestinal-microbiota-emagrecimento/?", "destination": "/blog/dieta-da-selva/", "permanent": true},
+    {"source": "/blog/reeducacao-alimentar-dietas-restritivas/?", "destination": "/blog/dieta-da-selva/", "permanent": true},
+    {"source": "/blog/emagrecer-sem-perder-disposicao/?", "destination": "/blog/suplementos-flacidez-emagrecimento/", "permanent": true},
+    {"source": "/blog/deficit-calorico-emagrecimento/?", "destination": "/blog/suplementos-flacidez-emagrecimento/", "permanent": true},
+    {"source": "/deficit-calorico-emagrecimento/?", "destination": "/blog/suplementos-flacidez-emagrecimento/", "permanent": true},
+    {"source": "/blog/proteina-falta-de-apetite/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/blog/o-que-comer-enjoo-ozempic-mounjaro/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/o-que-comer-enjoo-ozempic-mounjaro/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/blog/ozempic-mounjaro-preservar-massa-muscular/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/ozempic-mounjaro-preservar-massa-muscular/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/blog/reganho-peso-apos-ozempic/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/reganho-peso-apos-ozempic/?", "destination": "/ozempic-nutricionista/", "permanent": true},
+    {"source": "/blog/suplementacao-hipertrofia-o-que-a-ciencia-diz/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/blog/proteina-por-dia/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/blog/creatina-mulheres-engorda-incha/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/creatina-mulheres-engorda-incha/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/blog/whey-concentrado-isolado-hidrolisado/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/whey-concentrado-isolado-hidrolisado/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/blog/marmita-fit-congelada/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/marmita-fit-congelada/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/blog/hidratacao-calor-fortaleza/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/hidratacao-calor-fortaleza/?", "destination": "/nutricao-esportiva/", "permanent": true},
+    {"source": "/blog/nutricionista-fortaleza-como-escolher/?", "destination": "/", "permanent": true},
+    {"source": "/nutricionista-fortaleza-como-escolher/?", "destination": "/", "permanent": true}
   ]
 }
